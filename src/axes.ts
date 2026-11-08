@@ -146,8 +146,6 @@ export const AXES = [
   },
 ] as const satisfies readonly Axis[];
 
-export type AxisId = (typeof AXES)[number]["id"];
-
 /**
  * 合成に使う軸だけ。E1 はここに現れない。
  * TypeScript の推論型述語により、この配列の要素型からも E1 は除かれる。
@@ -156,6 +154,12 @@ export const JUDGMENTAL_AXES = AXES.filter((a) => a.judgmental);
 
 /** 合成に使う軸の id。E1 を含まないことが型レベルで保証される。 */
 export type JudgmentalAxisId = (typeof JUDGMENTAL_AXES)[number]["id"];
+
+/** 全軸の id。判定除外の E1 を含む。Stage 1 はリーク検査のため全軸を読む。 */
+export const ALL_AXIS_IDS: readonly string[] = AXES.map((a) => a.id);
+
+/** 合成に使う軸の id。 */
+export const JUDGMENTAL_AXIS_IDS: readonly string[] = JUDGMENTAL_AXES.map((a) => a.id);
 
 const AXIS_BY_ID = new Map<string, Axis>(AXES.map((a) => [a.id, a]));
 

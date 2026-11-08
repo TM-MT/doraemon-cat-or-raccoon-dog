@@ -15,10 +15,10 @@
 
 import type { Asset } from "@typesafe-ai/sdk";
 
-import { AXES, axisById } from "../axes.ts";
+import { ALL_AXIS_IDS, axisById } from "../axes.ts";
 import { featurePhrase } from "../phrases.ts";
 import type { ValueDistribution } from "../infer.ts";
-import { ALL_AXIS_IDS, assertNameBlind, validateReadings } from "./extractor.ts";
+import { assertNameBlind, validateReadings } from "./extractor.ts";
 import type { AxisReadings, Condition, FeatureExtractor } from "./extractor.ts";
 
 export interface VlmBackend {
@@ -140,5 +140,3 @@ export const createVlmExtractor = (
     return parseVlmOutput(raw, axisIds).readings;
   },
 });
-
-export const ALL_AXES_FOR_PROMPT: readonly string[] = AXES.map((a) => a.id);

@@ -6,10 +6,8 @@
  * 抽出結果は部位ごとの形状カテゴリの確率分布だけで、色・所持品・固有名詞を含まない。
  */
 
-import { AXES, JUDGMENTAL_AXES } from "../axes.ts";
-import { hasValue } from "../axes.ts";
-import { axisById } from "../axes.ts";
-import { missing, observed } from "../infer.ts";
+import { JUDGMENTAL_AXES } from "../axes.ts";
+import { missing, observed, validateDistribution } from "../infer.ts";
 import type { Observation, ValueDistribution } from "../infer.ts";
 
 /**
@@ -78,22 +76,9 @@ export const toObservations = (readings: AxisReadings): Observation[] =>
       : observed(axis.id, distribution);
   });
 
-/** 分布が軸の値を正しく覆い、確率として成立していることを確認する。 */
+/** 読み取り結果の各分布を検証する。null（欠損）は検証対象外。 */
 export const validateReadings = (readings: AxisReadings): void => {
   for (const [axisId, distribution] of Object.entries(readings)) {
-    if (distribution === null) continue;
-    const axis = axisById(axisId);
-    let total = 0;
-    for (const [valueId, p] of Object.entries(distribution)) {
-      if (!hasValue(axis, valueId)) throw new Error(`軸 ${axisId} に値 ${valueId} はない`);
-      if (!Number.isFinite(p) || p < 0) throw new Error(`確率が不正: ${axisId}.${valueId} = ${p}`);
-      total += p;
-    }
-    if (Math.abs(total - 1) > 1e-6) {
-      throw new Error(`軸 ${axisId} の分布の合計が ${total} で 1 でない`);
-    }
+    if (distribution !== null) validateDistribution(axisId, distribution);
   }
 };
-
-/** 全軸（E1 を含む）の id。抽出対象の既定値。 */
-export const ALL_AXIS_IDS: readonly string[] = AXES.map((a) => a.id);

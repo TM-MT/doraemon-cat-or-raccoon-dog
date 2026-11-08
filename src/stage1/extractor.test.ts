@@ -1,10 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { JUDGMENTAL_AXES } from "../axes.ts";
+import { AXES, JUDGMENTAL_AXES } from "../axes.ts";
 import { infer } from "../infer.ts";
+import { featurePhrase } from "../phrases.ts";
 import { HAND_LIKELIHOODS } from "../likelihood.ts";
-import { FORBIDDEN_WORDS, assertNameBlind, toObservations, validateReadings } from "./extractor.ts";
+import { assertNameBlind, toObservations, validateReadings } from "./extractor.ts";
 import type { AxisReadings } from "./extractor.ts";
 
 test("toObservations は判定に使う全ての軸を返す", () => {
@@ -66,15 +67,17 @@ test("assertNameBlind が禁止語を検出する", () => {
   assert.doesNotThrow(() => assertNameBlind("脚が胴の高さに対して短い"));
 });
 
-test("特徴の言語化に禁止語が含まれていない", () => {
+test("プロンプトに入る全ての記述に禁止語が含まれていない", () => {
   // 形状の記述に色や所持品の語が混ざると、プロンプト経由でリークする。
-  for (const axis of JUDGMENTAL_AXES) {
+  // 検査対象は実際にモデルへ渡る文字列、すなわち軸ラベルと featurePhrase。
+  // E1 もプロンプトには入る（リーク検査のため読むので）ため含める。
+  for (const axis of AXES) {
+    assert.doesNotThrow(() => assertNameBlind(axis.label), `${axis.id} のラベル`);
     for (const value of axis.values) {
       assert.doesNotThrow(
-        () => assertNameBlind(`${axis.label} ${value.label}`),
-        `${axis.id}.${value.id}`,
+        () => assertNameBlind(featurePhrase(axis.id, value.id)),
+        `${axis.id}.${value.id} の記述`,
       );
     }
   }
-  assert.ok(FORBIDDEN_WORDS.length > 0);
 });

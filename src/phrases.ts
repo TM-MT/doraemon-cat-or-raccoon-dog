@@ -8,7 +8,7 @@
  * 記述は種を示唆しない形状の言葉だけで書く。「猫のような」「たぬきのような」は使わない。
  */
 
-export const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   A1: {
     long: "脚が胴の高さに対して長い",
     short: "脚が胴の高さに対して短い",

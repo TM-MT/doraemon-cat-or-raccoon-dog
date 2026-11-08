@@ -12,7 +12,7 @@ import { JUDGMENTAL_AXES } from "../axes.ts";
 import { HAND_LIKELIHOODS, logLikelihoodRatio } from "../likelihood.ts";
 import type { LikelihoodTable } from "../likelihood.ts";
 import { elicitLikelihoods } from "../stage2/elicit.ts";
-import { createLiveClient, createRecordingClient } from "../typesafe/client.ts";
+import { createDefaultClient } from "../typesafe/client.ts";
 
 const pad = (s: string, n: number): string => s.padEnd(n);
 const num = (x: number): string => x.toFixed(3).padStart(6);
@@ -55,6 +55,9 @@ const compare = (hand: LikelihoodTable, jev: LikelihoodTable): void => {
 };
 
 const main = async (): Promise<number> => {
+  // createDefaultClient はキーが無いとフィクスチャ再生に落ちるので、
+  // ここで明示的に弾く。落ちた先では「フィクスチャが無い」という
+  // 分かりにくい失敗になってしまう。
   const apiKey = process.env["TYPESAFE_API_KEY"];
   if (apiKey === undefined || apiKey === "") {
     console.error("TYPESAFE_API_KEY が設定されていない。");
@@ -62,9 +65,8 @@ const main = async (): Promise<number> => {
     return 1;
   }
 
-  console.log("Jev に尤度を推定させている（28 問を 1 リクエスト）...");
-  const client = createRecordingClient(createLiveClient({ apiKey }));
-  const elicited = await elicitLikelihoods(client);
+  console.log("Jev に尤度を推定させている（1 リクエストに全問）...");
+  const elicited = await elicitLikelihoods(createDefaultClient({ record: true }));
 
   console.log(`記録完了: ${elicited.provenance}`);
   compare(HAND_LIKELIHOODS, elicited);

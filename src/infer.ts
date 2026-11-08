@@ -85,7 +85,8 @@ export const missing = (axisId: string): Observation => {
   return { axisId, kind: "missing" };
 };
 
-const checkDistribution = (axisId: string, distribution: ValueDistribution): void => {
+/** 分布が軸の値を正しく覆い、確率として成立していることを確認する。 */
+export const validateDistribution = (axisId: string, distribution: ValueDistribution): void => {
   const axis = axisById(axisId);
   let total = 0;
   for (const [valueId, p] of Object.entries(distribution)) {
@@ -133,7 +134,7 @@ export const infer = (
       throw new Error(`軸が重複している: ${observation.axisId}`);
     }
     if (observation.kind === "observed") {
-      checkDistribution(observation.axisId, observation.distribution);
+      validateDistribution(observation.axisId, observation.distribution);
     }
     byAxis.set(observation.axisId, observation);
   }

@@ -23,9 +23,6 @@ export const DANGER_ZONE_IMAGES_HEADER = "TypeSafe-Danger-Zone-Images";
 /** 仕様 §3 で確認したモデル。 */
 export const DEFAULT_MODEL = "jev-latest";
 
-/** box プリミティブを使う場合に必要なモデル。 */
-export const BOX_MODEL = "jev-preview";
-
 export const DEFAULT_FIXTURE_DIR = "fixtures";
 
 export interface SystemOneClient {

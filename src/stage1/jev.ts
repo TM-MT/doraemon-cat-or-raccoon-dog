@@ -15,11 +15,11 @@
 import { choice } from "@typesafe-ai/sdk";
 import type { Asset, ChoiceQuestion, ChoiceResponse, SystemOneRequest } from "@typesafe-ai/sdk";
 
-import { AXES, axisById } from "../axes.ts";
+import { ALL_AXIS_IDS, axisById } from "../axes.ts";
 import { featurePhrase } from "../phrases.ts";
 import type { ValueDistribution } from "../infer.ts";
 import type { SystemOneClient } from "../typesafe/client.ts";
-import { ALL_AXIS_IDS, assertNameBlind, validateReadings } from "./extractor.ts";
+import { assertNameBlind, validateReadings } from "./extractor.ts";
 import type { AxisReadings, Condition, FeatureExtractor } from "./extractor.ts";
 
 /** 画像を参照するための名前。state 中に文字列として現れた箇所が画像に差し替わる。 */
@@ -100,8 +100,3 @@ export const createJevExtractor = (
     );
   },
 });
-
-/** 判定に使う軸だけを抽出対象にする（リーク検査をしない通常運用向け）。 */
-export const JUDGMENTAL_AXIS_IDS: readonly string[] = AXES.filter((a) => a.judgmental).map(
-  (a) => a.id,
-);

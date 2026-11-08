@@ -3,14 +3,9 @@ import assert from "node:assert/strict";
 
 import type { Asset, ChoiceResponse } from "@typesafe-ai/sdk";
 
-import { AXES } from "../axes.ts";
+import { AXES, JUDGMENTAL_AXIS_IDS } from "../axes.ts";
 import type { SystemOneClient } from "../typesafe/client.ts";
-import {
-  JUDGMENTAL_AXIS_IDS,
-  buildExtractionRequest,
-  createJevExtractor,
-  parseExtractionResult,
-} from "./jev.ts";
+import { buildExtractionRequest, createJevExtractor, parseExtractionResult } from "./jev.ts";
 
 const image = { type: "image", format: "png", data_base64: "AAAA" } as unknown as Asset;
 
