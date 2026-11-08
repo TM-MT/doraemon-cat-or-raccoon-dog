@@ -133,6 +133,13 @@ npm run explain -- "C2=round:0.8,slit:0.2" C1=absent
 TYPESAFE_API_KEY=... npm run record
 ```
 
+`.env` に書いても読まれる（`record` は `--env-file-if-exists=.env` 付きで走る）。
+`.env` は gitignore されている。
+
+```
+TYPESAFE_API_KEY=...
+```
+
 ## ディレクトリ構成
 
 ```
