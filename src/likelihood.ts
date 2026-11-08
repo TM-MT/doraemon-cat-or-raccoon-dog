@@ -60,10 +60,6 @@ export const HAND_LIKELIHOODS: LikelihoodTable = {
       present: { cat: 0.1, tanuki: 0.9 },
       absent: { cat: 0.9, tanuki: 0.1 },
     },
-    C2: {
-      slit: { cat: 0.85, tanuki: 0.05 },
-      round: { cat: 0.15, tanuki: 0.95 },
-    },
     D1: {
       prominent: { cat: 0.9, tanuki: 0.35 },
       faint: { cat: 0.1, tanuki: 0.65 },

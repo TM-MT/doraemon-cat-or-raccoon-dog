@@ -52,7 +52,7 @@ export interface Axis {
 export const COMPOSITION_GROUPS = [
   { id: "A", label: "体のプロポーション", weight: 1.0 },
   { id: "B", label: "吻（鼻先）", weight: 1.0 },
-  { id: "C", label: "目のまわり", weight: 1.0 },
+  { id: "C", label: "顔の模様", weight: 1.0 },
   { id: "D", label: "ヒゲ", weight: 1.0 },
 ] as const satisfies readonly Group[];
 
@@ -108,10 +108,16 @@ export const AXES = [
     ],
   },
   {
+    /**
+     * 瞳の形は判定に使わない（仕様 §3）。安定して観察できないため。
+     * 猫の瞳孔は明るさに依存して丸くもなり、デフォルメされた対象では
+     * 瞳孔と眼球の区別がつかないことが多い。
+     * リーク検査のためだけに定義を保持する。
+     */
     id: "C2",
-    group: "C",
+    group: "E",
     label: "瞳の形",
-    judgmental: true,
+    judgmental: false,
     values: [
       { id: "slit", label: "縦長のスリット" },
       { id: "round", label: "丸い" },

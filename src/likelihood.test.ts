@@ -68,14 +68,13 @@ test("logLikelihoodRatio が手計算と一致する", () => {
 });
 
 test("尤度比の符号が仕様の向きと一致する", () => {
-  // 短い脚・ずんぐり・太く短い尾・突き出た吻・目の周りの帯・丸い瞳はたぬき寄り
+  // 短い脚・ずんぐり・太く短い尾・突き出た吻・目の周りの帯・目立たないヒゲはたぬき寄り
   for (const [axisId, valueId] of [
     ["A1", "short"],
     ["A2", "stocky"],
     ["A3", "thick_short"],
     ["B1", "protruding"],
     ["C1", "present"],
-    ["C2", "round"],
     ["D1", "faint"],
   ] as const) {
     assert.ok(

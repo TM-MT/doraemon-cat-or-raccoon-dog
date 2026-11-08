@@ -2,7 +2,7 @@
  * 手打ちの特徴ベクトルから事後確率と軸別の寄与を表示する。
  *
  *   node src/cli/explain.ts A1=short A2=stocky C1=absent
- *   node src/cli/explain.ts A1=short:0.7,long:0.3 C2=round
+ *   node src/cli/explain.ts A1=short:0.7,long:0.3 C1=absent
  *
  * API キーは不要。尤度表と合成規則だけで完結する。
  */

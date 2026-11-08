@@ -46,9 +46,9 @@ test("E1（耳）は判定に使われない", () => {
   assert.ok(!judgmentalIds.includes("E1"));
 });
 
-test("判定に使わない軸は E1 だけである", () => {
+test("判定に使わない軸は C2 と E1 である", () => {
   const nonJudgmental = AXES.filter((a) => !a.judgmental).map((a) => a.id);
-  assert.deepEqual(nonJudgmental, ["E1"]);
+  assert.deepEqual(nonJudgmental, ["C2", "E1"]);
 });
 
 test("判定に使う全ての軸が合成グループに属する", () => {
@@ -57,10 +57,12 @@ test("判定に使う全ての軸が合成グループに属する", () => {
   }
 });
 
-// E1 のグループ E は合成グループの一覧に存在しない。
+// 判定除外軸のグループ E は合成グループの一覧に存在しない。
 // 仮に誤って JUDGMENTAL_AXES を介さず全軸を合成へ流しても、ここで例外になって気付ける。
-test("E1 のグループは合成グループに存在しない", () => {
-  assert.throws(() => groupById(axisById("E1").group));
+test("判定除外軸のグループは合成グループに存在しない", () => {
+  for (const axis of AXES.filter((a) => !a.judgmental)) {
+    assert.throws(() => groupById(axis.group), `${axis.id}`);
+  }
 });
 
 test("グループ重みの初期値は全て 1.0", () => {

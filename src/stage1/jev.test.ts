@@ -79,15 +79,15 @@ test("L0 は渡された同一性を明示する", () => {
 
 test("Choice の確率分布がそのまま読み取り結果になる", () => {
   const answers = answersFor(JUDGMENTAL_AXIS_IDS);
-  answers["C2"] = {
+  answers["D1"] = {
     type: "choice",
-    choice: "round",
+    choice: "faint",
     confidence: 0.6,
-    probabilities: { slit: 0.2, round: 0.8 },
+    probabilities: { prominent: 0.2, faint: 0.8 },
   } as ChoiceResponse;
 
   const readings = parseExtractionResult(answers, JUDGMENTAL_AXIS_IDS);
-  assert.deepEqual(readings["C2"], { slit: 0.2, round: 0.8 });
+  assert.deepEqual(readings["D1"], { prominent: 0.2, faint: 0.8 });
 });
 
 test("回答が欠けていると例外になる", () => {

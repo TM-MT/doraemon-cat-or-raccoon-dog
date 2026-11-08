@@ -88,7 +88,7 @@ test("猫とたぬきを入れ替えると確率が入れ替わる", () => {
   const observations = [
     certain("A1", "short"),
     certain("B1", "flat"),
-    observed("C2", { slit: 0.3, round: 0.7 }),
+    observed("D1", { prominent: 0.3, faint: 0.7 }),
   ];
   const original = infer(observations, T);
   const swapped = infer(observations, swapSpecies(T));
@@ -107,9 +107,9 @@ test("欠損軸を加えても結果が変わらない", () => {
 });
 
 test("グループ内の一部が欠損しても、残りの軸だけで平均される", () => {
-  const onlyC2 = infer([certain("C2", "round")], T);
-  const c2WithMissingC1 = infer([certain("C2", "round"), missing("C1")], T);
-  assert.ok(near(onlyC2.pCat, c2WithMissingC1.pCat));
+  const onlyA2 = infer([certain("A2", "stocky")], T);
+  const withMissingSiblings = infer([certain("A2", "stocky"), missing("A1"), missing("A3")], T);
+  assert.ok(near(onlyA2.pCat, withMissingSiblings.pCat));
 });
 
 // --- 性質 6: 一様分布は欠損と等価でないこと（soft z 固有の罠） ---
@@ -135,9 +135,10 @@ test("certain と明示的な one-hot 分布の結果が一致する", () => {
 
 // --- 入力の検証 ---
 
-test("判定除外軸 E1 を渡すと例外になる", () => {
+test("判定除外軸を渡すと例外になる", () => {
   // 黙って無視すると、除外されていることに気付けないまま結果が出てしまう。
   assert.throws(() => infer([certain("E1", "absent")], T), /判定除外軸/);
+  assert.throws(() => infer([certain("C2", "round")], T), /判定除外軸/);
 });
 
 test("軸の重複を検出する", () => {
@@ -186,7 +187,7 @@ test("グループ重みを下げると証拠の効きが弱まる", () => {
 });
 
 test("pCat と pTanuki が合計 1 になる", () => {
-  const result = infer([certain("A2", "stocky"), certain("C2", "round")], T);
+  const result = infer([certain("A2", "stocky"), certain("C1", "present")], T);
   assert.ok(near(result.pCat + result.pTanuki, 1));
   assert.ok(SPECIES.length === 2);
 });
