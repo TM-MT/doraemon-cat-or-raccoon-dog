@@ -83,8 +83,13 @@ npm run explain -- --help
 `TYPESAFE_API_KEY` を設定すると Jev を実際に呼ぶ。**未設定でも全テストが通る**
 （記録済みレスポンスの再生に切り替わる）。一度記録すれば以後はキー無しで再生される。
 
+キーは `.env` に書く。コマンドラインに直接渡すとシェルの履歴に残るため。
+`.env` は gitignore されている。
+
 ```sh
-TYPESAFE_API_KEY=... npm run record   # .env に書いてもよい
+cp .env.example .env
+$EDITOR .env
+npm run record
 ```
 
 ## ディレクトリ構成
