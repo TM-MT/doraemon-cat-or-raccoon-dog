@@ -11,7 +11,7 @@ const T = HAND_LIKELIHOODS;
 const near = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) < eps;
 
 /** 猫とたぬきの尤度を入れ替えた表。対称性の確認に使う。 */
-function swapSpecies(table: LikelihoodTable): LikelihoodTable {
+const swapSpecies = (table: LikelihoodTable): LikelihoodTable => {
   const entries: Record<string, Record<string, Record<Species, number>>> = {};
   for (const [axisId, axisEntry] of Object.entries(table.entries)) {
     const swapped: Record<string, Record<Species, number>> = {};

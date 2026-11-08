@@ -159,18 +159,18 @@ export type JudgmentalAxisId = (typeof JUDGMENTAL_AXES)[number]["id"];
 
 const AXIS_BY_ID = new Map<string, Axis>(AXES.map((a) => [a.id, a]));
 
-export function axisById(id: string): Axis {
+export const axisById = (id: string): Axis => {
   const axis = AXIS_BY_ID.get(id);
   if (axis === undefined) throw new Error(`unknown axis: ${id}`);
   return axis;
 }
 
-export function groupById(id: GroupId): Group {
+export const groupById = (id: GroupId): Group => {
   const group = COMPOSITION_GROUPS.find((g) => g.id === id);
   if (group === undefined) throw new Error(`unknown composition group: ${id}`);
   return group;
 }
 
-export function hasValue(axis: Axis, valueId: string): boolean {
+export const hasValue = (axis: Axis, valueId: string): boolean => {
   return axis.values.some((v) => v.id === valueId);
 }

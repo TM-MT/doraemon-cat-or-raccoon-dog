@@ -39,7 +39,7 @@ export interface SystemOneClient {
  * キーの順序に依存しない JSON 文字列化。
  * リクエストの等価性でフィクスチャを引くので、キー順で別物になってはいけない。
  */
-function stableStringify(value: unknown): string {
+const stableStringify = (value: unknown): string => {
   if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   const entries = Object.entries(value as Record<string, unknown>)
@@ -49,7 +49,7 @@ function stableStringify(value: unknown): string {
   return `{${entries.join(",")}}`;
 }
 
-export function fixtureKey(request: SystemOneRequest<Questions>): string {
+export const fixtureKey = (request: SystemOneRequest<Questions>): string => {
   return createHash("sha256").update(stableStringify(request)).digest("hex").slice(0, 32);
 }
 
@@ -58,7 +58,7 @@ export function fixtureKey(request: SystemOneRequest<Questions>): string {
  * フィクスチャの可読性を保ち、リポジトリを肥大させないため。
  * 鍵は置換前のリクエスト全体から計算するので、再生時の同一性は保たれる。
  */
-function summarizeRequest(request: SystemOneRequest<Questions>): unknown {
+const summarizeRequest = (request: SystemOneRequest<Questions>): unknown => {
   const assets = request.assets;
   if (assets === undefined) return request;
   const elided: Record<string, unknown> = {};
@@ -85,17 +85,17 @@ interface FixtureFile {
   readonly result: unknown;
 }
 
-export function createLiveClient(config: { apiKey?: string } = {}): SystemOneClient {
+export const createLiveClient = (config: { apiKey?: string } = {}): SystemOneClient => {
   const client = new TypeSafeClient({
     ...(config.apiKey === undefined ? {} : { apiKey: config.apiKey }),
     defaultModel: DEFAULT_MODEL,
   });
 
   return {
-    async systemOne<const Q extends Questions>(
+    systemOne: async <const Q extends Questions>(
       request: SystemOneRequest<Q>,
       options?: RequestOptions,
-    ): Promise<SystemOneResult<Q>> {
+    ): Promise<SystemOneResult<Q>> => {
       // 画像を含むリクエストだけヘッダを付ける。
       const needsImageHeader = request.assets !== undefined;
       const merged: RequestOptions = {
@@ -109,11 +109,11 @@ export function createLiveClient(config: { apiKey?: string } = {}): SystemOneCli
   };
 }
 
-export function createFixtureClient(dir: string = DEFAULT_FIXTURE_DIR): SystemOneClient {
+export const createFixtureClient = (dir: string = DEFAULT_FIXTURE_DIR): SystemOneClient => {
   return {
-    async systemOne<const Q extends Questions>(
+    systemOne: async <const Q extends Questions>(
       request: SystemOneRequest<Q>,
-    ): Promise<SystemOneResult<Q>> {
+    ): Promise<SystemOneResult<Q>> => {
       const key = fixtureKey(request as SystemOneRequest<Questions>);
       const path = join(dir, `${key}.json`);
       let raw: string;
@@ -131,15 +131,15 @@ export function createFixtureClient(dir: string = DEFAULT_FIXTURE_DIR): SystemOn
   };
 }
 
-export function createRecordingClient(
+export const createRecordingClient = (
   inner: SystemOneClient,
   dir: string = DEFAULT_FIXTURE_DIR,
-): SystemOneClient {
+): SystemOneClient => {
   return {
-    async systemOne<const Q extends Questions>(
+    systemOne: async <const Q extends Questions>(
       request: SystemOneRequest<Q>,
       options?: RequestOptions,
-    ): Promise<SystemOneResult<Q>> {
+    ): Promise<SystemOneResult<Q>> => {
       const result = await inner.systemOne(request, options);
       const key = fixtureKey(request as SystemOneRequest<Questions>);
       mkdirSync(dir, { recursive: true });
@@ -159,9 +159,9 @@ export function createRecordingClient(
  * 既定のクライアント。
  * TYPESAFE_API_KEY が無ければフィクスチャ再生になるので、キー無しでもテストが走る。
  */
-export function createDefaultClient(
+export const createDefaultClient = (
   options: { readonly record?: boolean; readonly fixtureDir?: string } = {},
-): SystemOneClient {
+): SystemOneClient => {
   const dir = options.fixtureDir ?? DEFAULT_FIXTURE_DIR;
   const apiKey = process.env["TYPESAFE_API_KEY"];
   if (apiKey === undefined || apiKey === "") return createFixtureClient(dir);

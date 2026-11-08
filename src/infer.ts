@@ -57,21 +57,21 @@ export interface InferOptions {
 
 const SUM_TOLERANCE = 1e-6;
 
-export function logit(p: number): number {
+export const logit = (p: number): number => {
   return Math.log(p / (1 - p));
 }
 
-export function sigmoid(x: number): number {
+export const sigmoid = (x: number): number => {
   return 1 / (1 + Math.exp(-x));
 }
 
 /** 観測された軸。分布は合計 1 でなければならない。 */
-export function observed(axisId: string, distribution: ValueDistribution): Observation {
+export const observed = (axisId: string, distribution: ValueDistribution): Observation => {
   return { axisId, kind: "observed", distribution };
 }
 
 /** 単一の値に確信がある場合（one-hot）。 */
-export function certain(axisId: string, valueId: string): Observation {
+export const certain = (axisId: string, valueId: string): Observation => {
   return observed(axisId, { [valueId]: 1 });
 }
 
@@ -81,11 +81,11 @@ export function certain(axisId: string, valueId: string): Observation {
  * 一様分布で代用してはならない。一様分布でも Σ_v P(v) log LR(v) は一般に 0 にならず
  * （A3 を一様にすると -0.37 でたぬき側に寄る）、証拠がないことを表さない。
  */
-export function missing(axisId: string): Observation {
+export const missing = (axisId: string): Observation => {
   return { axisId, kind: "missing" };
 }
 
-function checkDistribution(axisId: string, distribution: ValueDistribution): void {
+const checkDistribution = (axisId: string, distribution: ValueDistribution): void => {
   const axis = axisById(axisId);
   let total = 0;
   for (const [valueId, p] of Object.entries(distribution)) {
@@ -98,11 +98,11 @@ function checkDistribution(axisId: string, distribution: ValueDistribution): voi
   }
 }
 
-function expectedLogLR(
+const expectedLogLR = (
   table: LikelihoodTable,
   axisId: string,
   distribution: ValueDistribution,
-): number {
+): number => {
   let sum = 0;
   for (const [valueId, p] of Object.entries(distribution)) {
     if (p === 0) continue;
@@ -111,11 +111,11 @@ function expectedLogLR(
   return sum;
 }
 
-export function infer(
+export const infer = (
   observations: readonly Observation[],
   table: LikelihoodTable,
   options: InferOptions = {},
-): InferenceResult {
+): InferenceResult => {
   validateTable(table);
 
   const prior = options.prior ?? 0.5;

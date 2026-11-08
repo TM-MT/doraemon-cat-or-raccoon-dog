@@ -66,17 +66,17 @@ export const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, st
   },
 };
 
-export function featurePhrase(axisId: string, valueId: string): string {
+export const featurePhrase = (axisId: string, valueId: string): string => {
   const phrase = FEATURE_PHRASES[axisId]?.[valueId];
   if (phrase === undefined) throw new Error(`特徴の言語化が無い: ${axisId}.${valueId}`);
   return phrase;
 }
 
-export function questionId(axisId: string, valueId: string, species: Species): string {
+export const questionId = (axisId: string, valueId: string, species: Species): string => {
   return `${axisId}__${valueId}__${species}`;
 }
 
-function parseQuestionId(id: string): { axisId: string; valueId: string; species: Species } {
+const parseQuestionId = (id: string): { axisId: string; valueId: string; species: Species } => {
   const parts = id.split("__");
   const [axisId, valueId, species] = parts;
   if (parts.length !== 3 || axisId === undefined || valueId === undefined) {
@@ -91,7 +91,7 @@ function parseQuestionId(id: string): { axisId: string; valueId: string; species
  * System One は 1 リクエスト内の質問を並列に評価し、質問は互いの答えを参照できないので、
  * 軸ごとに分けて投げる必要がない。
  */
-export function buildElicitationRequest(): SystemOneRequest<Record<string, NoulQuestion>> {
+export const buildElicitationRequest = (): SystemOneRequest<Record<string, NoulQuestion>> => {
   const questions: Record<string, NoulQuestion> = {};
   for (const axis of JUDGMENTAL_AXES) {
     for (const value of axis.values) {
@@ -120,7 +120,7 @@ export function buildElicitationRequest(): SystemOneRequest<Record<string, NoulQ
 }
 
 /** Noul の答えを尤度表に組み直す。値方向の和が 1 になる保証がないため正規化する。 */
-export function parseElicitationResult(answers: Readonly<Record<string, NoulResponse>>): LikelihoodTable {
+export const parseElicitationResult = (answers: Readonly<Record<string, NoulResponse>>): LikelihoodTable => {
   const entries: Record<string, Record<string, Record<Species, number>>> = {};
 
   for (const axis of JUDGMENTAL_AXES) {
@@ -146,7 +146,7 @@ export function parseElicitationResult(answers: Readonly<Record<string, NoulResp
   return table;
 }
 
-export async function elicitLikelihoods(client: SystemOneClient): Promise<LikelihoodTable> {
+export const elicitLikelihoods = async (client: SystemOneClient): Promise<LikelihoodTable> => {
   const result = await client.systemOne(buildElicitationRequest());
   return parseElicitationResult(result.answers as Readonly<Record<string, NoulResponse>>);
 }

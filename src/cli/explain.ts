@@ -12,7 +12,7 @@ import { HAND_LIKELIHOODS } from "../likelihood.ts";
 import { certain, infer, observed } from "../infer.ts";
 import type { Observation, ValueDistribution } from "../infer.ts";
 
-function usage(): string {
+const usage = (): string => {
   const lines = ["使い方: node src/cli/explain.ts <軸>=<値>[ <軸>=<値> ...]", "", "軸と値:"];
   for (const axis of AXES) {
     const mark = axis.judgmental ? "  " : "* ";
@@ -26,7 +26,7 @@ function usage(): string {
   return lines.join("\n");
 }
 
-function parseObservation(token: string): Observation {
+const parseObservation = (token: string): Observation => {
   const eq = token.indexOf("=");
   if (eq < 0) throw new Error(`'軸=値' の形式ではない: ${token}`);
   const axisId = token.slice(0, eq);
@@ -48,14 +48,14 @@ function parseObservation(token: string): Observation {
   return observed(axisId, distribution as ValueDistribution);
 }
 
-function formatDistribution(distribution: ValueDistribution): string {
+const formatDistribution = (distribution: ValueDistribution): string => {
   return Object.entries(distribution)
     .filter(([, p]) => p > 0)
     .map(([v, p]) => (p === 1 ? v : `${v}:${p.toFixed(2)}`))
     .join(", ");
 }
 
-function main(argv: readonly string[]): number {
+const main = (argv: readonly string[]): number => {
   if (argv.length === 0 || argv.includes("-h") || argv.includes("--help")) {
     console.log(usage());
     return argv.length === 0 ? 1 : 0;

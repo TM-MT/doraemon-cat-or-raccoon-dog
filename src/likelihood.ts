@@ -26,7 +26,7 @@ export interface LikelihoodTable {
   readonly entries: Readonly<Record<string, AxisLikelihoods>>;
 }
 
-export function clip(p: number): number {
+export const clip = (p: number): number => {
   return Math.min(CLIP_MAX, Math.max(CLIP_MIN, p));
 }
 
@@ -71,12 +71,12 @@ export const HAND_LIKELIHOODS: LikelihoodTable = {
   },
 };
 
-export function likelihood(
+export const likelihood = (
   table: LikelihoodTable,
   axisId: string,
   valueId: string,
   species: Species,
-): number {
+): number => {
   const axis = table.entries[axisId];
   if (axis === undefined) throw new Error(`尤度表に軸がない: ${axisId}`);
   const value = axis[valueId];
@@ -85,11 +85,11 @@ export function likelihood(
 }
 
 /** log P(v | cat) - log P(v | tanuki)。正なら猫寄り、負ならたぬき寄り。 */
-export function logLikelihoodRatio(
+export const logLikelihoodRatio = (
   table: LikelihoodTable,
   axisId: string,
   valueId: string,
-): number {
+): number => {
   return (
     Math.log(likelihood(table, axisId, valueId, "cat")) -
     Math.log(likelihood(table, axisId, valueId, "tanuki"))
@@ -100,7 +100,7 @@ export function logLikelihoodRatio(
  * 表が判定に使う全ての (軸, 値) を過不足なく覆っていることを確認する。
  * 2-B が生成した表も合成に渡す前にこれを通す。
  */
-export function validateTable(table: LikelihoodTable): void {
+export const validateTable = (table: LikelihoodTable): void => {
   for (const axis of JUDGMENTAL_AXES) {
     const entry = table.entries[axis.id];
     if (entry === undefined) throw new Error(`尤度表に軸がない: ${axis.id}`);
@@ -131,7 +131,7 @@ export function validateTable(table: LikelihoodTable): void {
  * 2-B は値ごとに独立した Noul で尤度を推定するため、和が 1 になる保証がない。
  * 人手の表 (2-A) は最初から和が 1 なので、これを通しても変わらない。
  */
-export function normalizeTable(table: LikelihoodTable): LikelihoodTable {
+export const normalizeTable = (table: LikelihoodTable): LikelihoodTable => {
   const entries: Record<string, Record<string, Record<Species, number>>> = {};
   for (const [axisId, axisEntry] of Object.entries(table.entries)) {
     const valueIds = Object.keys(axisEntry);

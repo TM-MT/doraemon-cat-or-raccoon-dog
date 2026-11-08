@@ -15,7 +15,7 @@ import {
 } from "./elicit.ts";
 
 /** 全ての質問に同じ確率を返す偽の回答。 */
-function answersWith(value: (axisId: string, valueId: string, species: string) => number) {
+const answersWith = (value: (axisId: string, valueId: string, species: string) => number) => {
   const answers: Record<string, NoulResponse> = {};
   for (const axis of JUDGMENTAL_AXES) {
     for (const v of axis.values) {
@@ -124,7 +124,7 @@ test("確率でない Noul の値を拒否する", () => {
 
 test("クライアント経由で尤度表を取得できる", async () => {
   const client: SystemOneClient = {
-    async systemOne() {
+    systemOne: async () => {
       return { answers: answersWith((_a, v) => (v.includes("stocky") ? 0.7 : 0.3)) } as never;
     },
   };

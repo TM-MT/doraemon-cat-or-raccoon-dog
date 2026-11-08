@@ -13,15 +13,15 @@ import {
 } from "./client.ts";
 import type { SystemOneClient } from "./client.ts";
 
-function tempDir(): string {
+const tempDir = (): string => {
   return mkdtempSync(join(tmpdir(), "doraemon-fixtures-"));
 }
 
 /** 任意のレスポンスを返す偽のクライアント。呼ばれた回数を数える。 */
-function stubClient(result: unknown): SystemOneClient & { calls: number } {
+const stubClient = (result: unknown): SystemOneClient & { calls: number } => {
   const stub = {
     calls: 0,
-    async systemOne(): Promise<never> {
+    systemOne: async (): Promise<never> => {
       stub.calls += 1;
       return result as never;
     },
