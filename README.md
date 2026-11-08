@@ -139,10 +139,15 @@ TYPESAFE_API_KEY=... npm run record
 docs/problem-definition.md   問題定義。軸・尤度表・合格基準の事前登録
 src/axes.ts                  軸とグループの定義
 src/likelihood.ts            尤度表 P(z|y)
+src/phrases.ts               軸の値の自然文記述。Stage 1 と 2-B が共有する
 src/infer.ts                 事後確率の合成。純関数
+src/stage1/extractor.ts      Stage 1 の共通定義。リーク条件と禁止語
+src/stage1/jev.ts            Jev の Choice で特徴を直接取る
+src/stage1/vlm.ts            自由記述する VLM で特徴を取る
 src/stage2/elicit.ts         Jev に尤度そのものを推定させる
 src/typesafe/client.ts       SDK ラッパと記録・再生
 src/cli/explain.ts           寄与内訳の表示
+src/cli/record.ts            尤度の記録と人手の表との比較
 fixtures/                    記録済みレスポンス
 ```
 
@@ -151,10 +156,11 @@ fixtures/                    記録済みレスポンス
 | | 状態 |
 |---|---|
 | 軸・尤度表・合成（キー不要の中核） | 実装済み |
-| Jev による尤度推定（2-B） | 実装済み、未記録 |
-| 画像からの特徴抽出（Stage 1） | 未実装 |
+| Jev による尤度推定（2-B） | 実装済み。記録は API キー待ち |
+| Jev の Choice による特徴抽出（1-B） | 実装済み。記録は API キー待ち |
+| VLM による特徴抽出（1-A） | プロンプトと出力解釈のみ。バックエンド未定 |
 | 検証セットと評価（accuracy / Brier / ECE） | 未実装 |
-| リーク検査 | 未実装 |
+| リーク検査の実行 | 未実装（条件と禁止語の定義は済み） |
 
 対象の画像はまだ一度も投入していない。
 結果は確定した仕様のもとで実行したうえで `docs/results.md` に記録する。
