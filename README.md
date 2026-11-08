@@ -86,10 +86,8 @@ npm run explain -- --help
 （記録済みレスポンスの再生に切り替わる）。一度記録すれば以後はキー無しで再生される。
 
 ```sh
-TYPESAFE_API_KEY=... npm run record
+TYPESAFE_API_KEY=... npm run record   # .env に書いてもよい
 ```
-
-`.env` に書いても読まれる。`.env` は gitignore されている。
 
 ## ディレクトリ構成
 
