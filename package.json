@@ -1,0 +1,23 @@
+{
+  "name": "doraemon-cat-or-raccoon-dog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ドラえもんの形態が猫とたぬきのどちらの分布に近いかを、観測可能な形状特徴から判定する",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "explain": "node src/cli/explain.ts",
+    "record": "node src/cli/record.ts"
+  },
+  "dependencies": {
+    "@typesafe-ai/sdk": "^0.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

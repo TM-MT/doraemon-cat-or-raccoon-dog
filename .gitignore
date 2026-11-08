@@ -1,0 +1,8 @@
+node_modules/
+
+# 検証画像はコミットしない。アニメキャラクター画像の再配布を避け、
+# リポジトリを肥大させないため。正解ラベルと層は eval/dataset.ts に持つ。
+eval/images/
+
+# API キー
+.env
