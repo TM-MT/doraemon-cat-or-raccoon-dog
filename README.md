@@ -17,13 +17,12 @@ flowchart LR
 
 問題の定義、軸と尤度表、合格基準は
 [`docs/problem-definition.md`](docs/problem-definition.md) にある。
-実験結果を見る前に確定させた仕様なので、実装より先にそちらを読むとよい。
 
 判定には [TypeSafe](https://docs.typesafe.ai) の System One モデル Jev を使う。
 
 ## セットアップ
 
-Node.js 22.18 以上（ネイティブの TypeScript 型ストリップを使う）。ビルドステップは無い。
+Node.js 22.18 以上。ビルドステップは無い。
 
 ```sh
 npm install
@@ -58,8 +57,7 @@ log オッズ: -1.8078
   P(tanuki) = 0.8591
 ```
 
-相関する軸をグループ内で平均しているため、3 軸ともたぬき側でも寄与は -1.81 に留まる。
-独立に積を取れば P(cat) = 0.0044 まで振り切れる。
+相関する軸はグループ内で平均されるため、A 群の 3 軸は合わせて 1 票分しか効かない。
 
 確信が無い軸は分布で渡せる。軸と値の一覧は `--help` で出る。
 
@@ -92,7 +90,7 @@ TYPESAFE_API_KEY=... npm run record   # .env に書いてもよい
 ## ディレクトリ構成
 
 ```
-docs/problem-definition.md   問題定義。軸・尤度表・合格基準の事前登録
+docs/problem-definition.md   問題定義。軸・尤度表・合格基準
 src/axes.ts                  軸とグループの定義
 src/likelihood.ts            尤度表 P(z|y)
 src/phrases.ts               軸の値の自然文記述
