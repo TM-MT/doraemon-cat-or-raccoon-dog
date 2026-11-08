@@ -9,10 +9,10 @@ import type { SystemOneClient } from "../typesafe/client.ts";
 import {
   buildElicitationRequest,
   elicitLikelihoods,
-  featurePhrase,
   parseElicitationResult,
   questionId,
 } from "./elicit.ts";
+import { featurePhrase } from "../phrases.ts";
 
 /** 全ての質問に同じ確率を返す偽の回答。 */
 const answersWith = (value: (axisId: string, valueId: string, species: string) => number) => {

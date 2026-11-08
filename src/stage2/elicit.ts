@@ -15,6 +15,7 @@ import { noul } from "@typesafe-ai/sdk";
 import type { NoulQuestion, NoulResponse, SystemOneRequest } from "@typesafe-ai/sdk";
 
 import { JUDGMENTAL_AXES, SPECIES } from "../axes.ts";
+import { featurePhrase } from "../phrases.ts";
 import type { Species } from "../axes.ts";
 import { normalizeTable, validateTable } from "../likelihood.ts";
 import type { LikelihoodTable } from "../likelihood.ts";
@@ -29,47 +30,6 @@ const SPECIES_DESCRIPTION: Readonly<Record<Species, string>> = {
   tanuki:
     "タヌキ（Nyctereutes procyonoides、イヌ科）の成獣。" +
     "アライグマ（Procyon lotor）やアナグマとは別の種である。",
-};
-
-/**
- * 軸の値を自然文の特徴として述べたもの。
- * 軸 id や値 id をそのまま渡すと意味が伝わらないため、ここで言語化する。
- */
-export const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  A1: {
-    long: "脚が胴の高さに対して長い",
-    short: "脚が胴の高さに対して短い",
-  },
-  A2: {
-    slender: "体型がしなやかで細身である",
-    stocky: "体型がずんぐりとして寸胴である",
-  },
-  A3: {
-    thin_long: "尾が細く長い",
-    thick_short: "尾が太く短い",
-  },
-  B1: {
-    flat: "顔が平たく、鼻先がほとんど前方に突き出ていない",
-    protruding: "鼻先（吻）が前方に明瞭に突き出ている",
-  },
-  C1: {
-    present: "目の周囲に暗い帯状の模様がある",
-    absent: "目の周囲に暗い帯状の模様がない",
-  },
-  C2: {
-    slit: "瞳孔が縦長のスリット状である",
-    round: "瞳孔が丸い",
-  },
-  D1: {
-    prominent: "ヒゲ（洞毛）が長く明瞭に目立つ",
-    faint: "ヒゲ（洞毛）が短く目立たない",
-  },
-};
-
-export const featurePhrase = (axisId: string, valueId: string): string => {
-  const phrase = FEATURE_PHRASES[axisId]?.[valueId];
-  if (phrase === undefined) throw new Error(`特徴の言語化が無い: ${axisId}.${valueId}`);
-  return phrase;
 };
 
 export const questionId = (axisId: string, valueId: string, species: Species): string => {
