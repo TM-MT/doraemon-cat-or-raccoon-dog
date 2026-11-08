@@ -1,6 +1,6 @@
 /**
  * Stage 1: 画像から中間表現 z を抽出する層の共通定義
- * （仕様 docs/problem-definition.md §7, §8）。
+ * （仕様 docs/problem-definition.md §6, §7）。
  *
  * この層の責務は、判定段に画像もキャラクター名も渡さないことである。
  * 抽出結果は部位ごとの形状カテゴリの確率分布だけで、色・所持品・固有名詞を含まない。
@@ -11,7 +11,7 @@ import { missing, observed, validateDistribution } from "../infer.ts";
 import type { Observation, ValueDistribution } from "../infer.ts";
 
 /**
- * リーク検査の条件（仕様 §7）。
+ * リーク検査の条件（仕様 §6）。
  *
  * - L0: 対象の同一性を明示する。リークの上限を測るための条件
  * - L1: 同一性に触れない。通常運用の条件
@@ -32,7 +32,7 @@ export interface FeatureExtractor {
 }
 
 /**
- * プロンプトに現れてはならない語（仕様 §8）。
+ * プロンプトに現れてはならない語（仕様 §7）。
  * 種の形態と無関係な付属物と、対象を特定しうる語。
  */
 export const FORBIDDEN_WORDS: readonly string[] = [
@@ -66,7 +66,7 @@ export const assertNameBlind = (text: string): void => {
  *
  * 判定に使う軸だけを拾うため、E1 は構造的にここで落ちる。読み取り結果に
  * E1 が入っていても合成には届かない。未観測の軸は欠損として渡す
- * （一様分布で代用してはならない。仕様 §5）。
+ * （一様分布で代用してはならない。仕様 §4）。
  */
 export const toObservations = (readings: AxisReadings): Observation[] =>
   JUDGMENTAL_AXES.map((axis) => {

@@ -1,5 +1,5 @@
 /**
- * TypeSafe System One API のラッパ（仕様 docs/problem-definition.md §9）。
+ * TypeSafe System One API のラッパ。
  *
  * API キーが無い環境でも実験を再現できるよう、呼び出しをインタフェースで包み、
  * 記録済みレスポンスの再生を既定にする。キーが来たら一度 record して以後は決定的に走る。
@@ -20,7 +20,7 @@ import type {
 /** 画像を含むリクエストに必要なヘッダ。 */
 export const DANGER_ZONE_IMAGES_HEADER = "TypeSafe-Danger-Zone-Images";
 
-/** 仕様 §3 で確認したモデル。 */
+/** モデルは https://docs.typesafe.ai を参照。 */
 export const DEFAULT_MODEL = "jev-latest";
 
 export const DEFAULT_FIXTURE_DIR = "fixtures";

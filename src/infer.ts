@@ -1,5 +1,5 @@
 /**
- * 事後確率の合成（仕様 docs/problem-definition.md §5）。純関数。
+ * 事後確率の合成（仕様 docs/problem-definition.md §4）。純関数。
  *
  *   logit P(cat | z) = logit P(cat) + Σ_g w_g * mean_{i ∈ g_obs} Σ_v P(z_i = v) log LR_i(v)
  *
@@ -49,7 +49,7 @@ export interface InferenceResult {
 }
 
 export interface InferOptions {
-  /** 事前確率 P(cat)。仕様 §5 の既定は 0.5。 */
+  /** 事前確率 P(cat)。仕様 §4 の既定は 0.5。 */
   readonly prior?: number;
   /** グループ重みの上書き。較正で過信が判明した場合にのみ使う。 */
   readonly weights?: Readonly<Partial<Record<GroupId, number>>>;
@@ -126,7 +126,7 @@ export const infer = (
   for (const observation of observations) {
     const axis = axisById(observation.axisId);
     if (!axis.judgmental) {
-      // 仕様 §4: 判定除外軸は合成に入れない。黙って無視すると
+      // 仕様 §3: 判定除外軸は合成に入れない。黙って無視すると
       // 除外されていることに気付けないため例外にする。
       throw new Error(`判定除外軸は合成に渡せない: ${observation.axisId}`);
     }

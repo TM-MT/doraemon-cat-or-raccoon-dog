@@ -1,5 +1,5 @@
 /**
- * 尤度表 P(z_i = v | y)（仕様 docs/problem-definition.md §4）。
+ * 尤度表 P(z_i = v | y)（仕様 docs/problem-definition.md §3）。
  *
  * 判定に使うのは「猫が満たすか」ではなく「猫とたぬきで当てはまりやすさが違うか」、
  * すなわち尤度比である。両者が共に満たす特徴は尤度比が 1 に近くなり自動的に無視される。
@@ -9,7 +9,7 @@ import { JUDGMENTAL_AXES, SPECIES, axisById, hasValue } from "./axes.ts";
 import type { Species } from "./axes.ts";
 
 /**
- * 尤度のクリップ範囲（仕様 §4）。
+ * 尤度のクリップ範囲（仕様 §3）。
  * 0 と 1 を使うと単一の特徴だけで事後確率が 0 か 1 に潰れてしまうため、
  * どれほど強い証拠でもこの範囲に収める。
  */
@@ -35,10 +35,10 @@ export const clip = (p: number): number => {
  *
  * 実写の猫・たぬきを基準とした値で、「見分けられる人が各 10 体ずつ観察したら
  * 何体が当てはまるか」で置いている。デフォルメされたキャラクターに対しては
- * 系統的にずれる可能性があり、それ自体を §6 の検証で測る。
+ * 系統的にずれる可能性があり、それ自体を §5 の検証で測る。
  */
 export const HAND_LIKELIHOODS: LikelihoodTable = {
-  provenance: "hand-authored (spec §4, real-animal basis)",
+  provenance: "hand-authored (spec §3, real-animal basis)",
   entries: {
     A1: {
       long: { cat: 0.85, tanuki: 0.15 },

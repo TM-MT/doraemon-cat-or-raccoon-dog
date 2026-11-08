@@ -37,7 +37,7 @@ const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>
     prominent: "ヒゲ（洞毛）が長く明瞭に目立つ",
     faint: "ヒゲ（洞毛）が短く目立たない",
   },
-  // E1 は判定に使わないが、リーク検査のために抽出する（仕様 §7）。
+  // E1 は判定に使わないが、リーク検査のために抽出する（仕様 §6）。
   E1: {
     triangular: "耳が大きな三角形で、直立している",
     small_round: "耳が小さく丸い",
