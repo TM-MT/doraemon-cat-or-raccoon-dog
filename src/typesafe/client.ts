@@ -44,14 +44,14 @@ const stableStringify = (value: unknown): string => {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   const entries = Object.entries(value as Record<string, unknown>)
     .filter(([, v]) => v !== undefined)
-    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([k, v]) => `${JSON.stringify(k)}:${stableStringify(v)}`);
   return `{${entries.join(",")}}`;
-}
+};
 
 export const fixtureKey = (request: SystemOneRequest<Questions>): string => {
   return createHash("sha256").update(stableStringify(request)).digest("hex").slice(0, 32);
-}
+};
 
 /**
  * フィクスチャに保存する際、画像の base64 を要約に置き換える。
@@ -76,7 +76,7 @@ const summarizeRequest = (request: SystemOneRequest<Questions>): unknown => {
           };
   }
   return { ...request, assets: elided };
-}
+};
 
 interface FixtureFile {
   readonly key: string;
@@ -107,7 +107,7 @@ export const createLiveClient = (config: { apiKey?: string } = {}): SystemOneCli
       return await client.systemOne(request, merged);
     },
   };
-}
+};
 
 export const createFixtureClient = (dir: string = DEFAULT_FIXTURE_DIR): SystemOneClient => {
   return {
@@ -129,7 +129,7 @@ export const createFixtureClient = (dir: string = DEFAULT_FIXTURE_DIR): SystemOn
       return fixture.result as SystemOneResult<Q>;
     },
   };
-}
+};
 
 export const createRecordingClient = (
   inner: SystemOneClient,
@@ -153,7 +153,7 @@ export const createRecordingClient = (
       return result;
     },
   };
-}
+};
 
 /**
  * 既定のクライアント。
@@ -167,4 +167,4 @@ export const createDefaultClient = (
   if (apiKey === undefined || apiKey === "") return createFixtureClient(dir);
   const live = createLiveClient({ apiKey });
   return options.record === true ? createRecordingClient(live, dir) : live;
-}
+};

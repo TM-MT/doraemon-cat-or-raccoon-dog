@@ -28,7 +28,7 @@ export interface LikelihoodTable {
 
 export const clip = (p: number): number => {
   return Math.min(CLIP_MAX, Math.max(CLIP_MIN, p));
-}
+};
 
 /**
  * 2-A: 人手で事前登録した尤度表。
@@ -82,7 +82,7 @@ export const likelihood = (
   const value = axis[valueId];
   if (value === undefined) throw new Error(`尤度表に値がない: ${axisId}.${valueId}`);
   return clip(value[species]);
-}
+};
 
 /** log P(v | cat) - log P(v | tanuki)。正なら猫寄り、負ならたぬき寄り。 */
 export const logLikelihoodRatio = (
@@ -94,7 +94,7 @@ export const logLikelihoodRatio = (
     Math.log(likelihood(table, axisId, valueId, "cat")) -
     Math.log(likelihood(table, axisId, valueId, "tanuki"))
   );
-}
+};
 
 /**
  * 表が判定に使う全ての (軸, 値) を過不足なく覆っていることを確認する。
@@ -109,7 +109,8 @@ export const validateTable = (table: LikelihoodTable): void => {
       if (l === undefined) throw new Error(`尤度表に値がない: ${axis.id}.${value.id}`);
       for (const species of SPECIES) {
         const p = l[species];
-        if (!Number.isFinite(p)) throw new Error(`尤度が数値でない: ${axis.id}.${value.id}.${species}`);
+        if (!Number.isFinite(p))
+          throw new Error(`尤度が数値でない: ${axis.id}.${value.id}.${species}`);
       }
     }
     for (const valueId of Object.keys(entry)) {
@@ -123,7 +124,7 @@ export const validateTable = (table: LikelihoodTable): void => {
       throw new Error(`尤度表に判定対象外の軸がある: ${axisId}`);
     }
   }
-}
+};
 
 /**
  * (軸, 種) ごとに値方向で正規化して、条件付き分布として成立させる。
@@ -148,4 +149,4 @@ export const normalizeTable = (table: LikelihoodTable): LikelihoodTable => {
     entries[axisId] = normalized;
   }
   return { provenance: `${table.provenance} [normalized]`, entries };
-}
+};

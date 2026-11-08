@@ -34,11 +34,11 @@ test("合成グループ id が一意である", () => {
 //
 // この不変条件は型レベルでも成立している。JudgmentalAxisId に "E1" が含まれていたら
 // 次の宣言が型エラーになり、npm run typecheck が落ちる。
-const _e1IsExcludedStatically: "E1" extends JudgmentalAxisId ? never : true = true;
+const e1IsExcludedStatically: "E1" extends JudgmentalAxisId ? never : true = true;
 
 test("E1（耳）は判定に使われない", () => {
   assert.equal(axisById("E1").judgmental, false);
-  assert.ok(_e1IsExcludedStatically);
+  assert.ok(e1IsExcludedStatically);
 
   // 実行時にも確認する。型を広げているのは、E1 が除外済みであることを
   // コンパイラが知っているため比較自体が型エラーになるから。

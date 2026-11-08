@@ -59,21 +59,21 @@ const SUM_TOLERANCE = 1e-6;
 
 export const logit = (p: number): number => {
   return Math.log(p / (1 - p));
-}
+};
 
 export const sigmoid = (x: number): number => {
   return 1 / (1 + Math.exp(-x));
-}
+};
 
 /** 観測された軸。分布は合計 1 でなければならない。 */
 export const observed = (axisId: string, distribution: ValueDistribution): Observation => {
   return { axisId, kind: "observed", distribution };
-}
+};
 
 /** 単一の値に確信がある場合（one-hot）。 */
 export const certain = (axisId: string, valueId: string): Observation => {
   return observed(axisId, { [valueId]: 1 });
-}
+};
 
 /**
  * 観測できなかった軸。
@@ -83,7 +83,7 @@ export const certain = (axisId: string, valueId: string): Observation => {
  */
 export const missing = (axisId: string): Observation => {
   return { axisId, kind: "missing" };
-}
+};
 
 const checkDistribution = (axisId: string, distribution: ValueDistribution): void => {
   const axis = axisById(axisId);
@@ -96,7 +96,7 @@ const checkDistribution = (axisId: string, distribution: ValueDistribution): voi
   if (Math.abs(total - 1) > SUM_TOLERANCE) {
     throw new Error(`軸 ${axisId} の分布の合計が ${total} で 1 でない`);
   }
-}
+};
 
 const expectedLogLR = (
   table: LikelihoodTable,
@@ -109,7 +109,7 @@ const expectedLogLR = (
     sum += p * logLikelihoodRatio(table, axisId, valueId);
   }
   return sum;
-}
+};
 
 export const infer = (
   observations: readonly Observation[],
@@ -174,4 +174,4 @@ export const infer = (
     tableProvenance: table.provenance,
     groups,
   };
-}
+};

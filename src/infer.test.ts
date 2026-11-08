@@ -21,7 +21,7 @@ const swapSpecies = (table: LikelihoodTable): LikelihoodTable => {
     entries[axisId] = swapped;
   }
   return { provenance: `${table.provenance} [swapped]`, entries };
-}
+};
 
 // --- 性質 1: 事前が漏れていないこと ---
 

@@ -24,7 +24,7 @@ const usage = (): string => {
   lines.push("* は判定に使わない軸（仕様 §4）。渡すと例外になる。");
   lines.push("分布で渡す場合: A1=short:0.7,long:0.3");
   return lines.join("\n");
-}
+};
 
 const parseObservation = (token: string): Observation => {
   const eq = token.indexOf("=");
@@ -46,14 +46,14 @@ const parseObservation = (token: string): Observation => {
     distribution[valueId] = p;
   }
   return observed(axisId, distribution as ValueDistribution);
-}
+};
 
 const formatDistribution = (distribution: ValueDistribution): string => {
   return Object.entries(distribution)
     .filter(([, p]) => p > 0)
     .map(([v, p]) => (p === 1 ? v : `${v}:${p.toFixed(2)}`))
     .join(", ");
-}
+};
 
 const main = (argv: readonly string[]): number => {
   if (argv.length === 0 || argv.includes("-h") || argv.includes("--help")) {
@@ -97,7 +97,7 @@ const main = (argv: readonly string[]): number => {
   console.log(`  P(cat)    = ${result.pCat.toFixed(4)}`);
   console.log(`  P(tanuki) = ${result.pTanuki.toFixed(4)}`);
   return 0;
-}
+};
 
 try {
   process.exitCode = main(process.argv.slice(2));

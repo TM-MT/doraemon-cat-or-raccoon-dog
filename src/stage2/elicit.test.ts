@@ -28,7 +28,7 @@ const answersWith = (value: (axisId: string, valueId: string, species: string) =
     }
   }
   return answers;
-}
+};
 
 test("判定に使う全ての (軸, 値) に自然文の特徴が定義されている", () => {
   for (const axis of JUDGMENTAL_AXES) {

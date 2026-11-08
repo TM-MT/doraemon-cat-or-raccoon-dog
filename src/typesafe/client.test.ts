@@ -6,16 +6,12 @@ import { join } from "node:path";
 
 import type { Questions, SystemOneRequest } from "@typesafe-ai/sdk";
 
-import {
-  createFixtureClient,
-  createRecordingClient,
-  fixtureKey,
-} from "./client.ts";
+import { createFixtureClient, createRecordingClient, fixtureKey } from "./client.ts";
 import type { SystemOneClient } from "./client.ts";
 
 const tempDir = (): string => {
   return mkdtempSync(join(tmpdir(), "doraemon-fixtures-"));
-}
+};
 
 /** 任意のレスポンスを返す偽のクライアント。呼ばれた回数を数える。 */
 const stubClient = (result: unknown): SystemOneClient & { calls: number } => {
@@ -27,7 +23,7 @@ const stubClient = (result: unknown): SystemOneClient & { calls: number } => {
     },
   };
   return stub as SystemOneClient & { calls: number };
-}
+};
 
 const request = {
   state: "脚は胴高に対して短い",
@@ -62,10 +58,7 @@ test("記録したフィクスチャを再生できる", async () => {
 });
 
 test("フィクスチャが無いときは記録方法を示して失敗する", async () => {
-  await assert.rejects(
-    () => createFixtureClient(tempDir()).systemOne(request),
-    /npm run record/,
-  );
+  await assert.rejects(() => createFixtureClient(tempDir()).systemOne(request), /npm run record/);
 });
 
 test("保存されるファイルに鍵とリクエストと記録時刻が含まれる", async () => {
@@ -94,7 +87,10 @@ test("画像の base64 は保存時に要約され、鍵は元のリクエスト
 
   // base64 本体は保存されない（リポジトリを肥大させないため）
   assert.ok(!JSON.stringify(fixture.request).includes(data));
-  assert.match(fixture.request.assets["<photo>"].data_base64, /^<4096 bytes, sha256:[0-9a-f]{16}>$/);
+  assert.match(
+    fixture.request.assets["<photo>"].data_base64,
+    /^<4096 bytes, sha256:[0-9a-f]{16}>$/,
+  );
 
   // 鍵は要約前のリクエストから計算されるので、再生で引き当てられる
   assert.equal(fixture.key, fixtureKey(withImage));

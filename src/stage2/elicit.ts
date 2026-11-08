@@ -70,11 +70,11 @@ export const featurePhrase = (axisId: string, valueId: string): string => {
   const phrase = FEATURE_PHRASES[axisId]?.[valueId];
   if (phrase === undefined) throw new Error(`特徴の言語化が無い: ${axisId}.${valueId}`);
   return phrase;
-}
+};
 
 export const questionId = (axisId: string, valueId: string, species: Species): string => {
   return `${axisId}__${valueId}__${species}`;
-}
+};
 
 const parseQuestionId = (id: string): { axisId: string; valueId: string; species: Species } => {
   const parts = id.split("__");
@@ -84,7 +84,7 @@ const parseQuestionId = (id: string): { axisId: string; valueId: string; species
   }
   if (species !== "cat" && species !== "tanuki") throw new Error(`未知の種: ${id}`);
   return { axisId, valueId, species };
-}
+};
 
 /**
  * 判定に使う全ての (軸, 値, 種) を 1 リクエストに載せる。
@@ -100,8 +100,7 @@ export const buildElicitationRequest = (): SystemOneRequest<Record<string, NoulQ
           {
             species: SPECIES_DESCRIPTION[species],
             feature: featurePhrase(axis.id, value.id),
-            question:
-              "`species` の標準的な外見において、`feature` は典型的に当てはまるか。",
+            question: "`species` の標準的な外見において、`feature` は典型的に当てはまるか。",
           },
           {
             true: "その種の大多数の個体に当てはまる",
@@ -117,10 +116,12 @@ export const buildElicitationRequest = (): SystemOneRequest<Record<string, NoulQ
     state: "実在する動物の外見的特徴に関する一般的な知識にもとづいて判断する。",
     questions,
   };
-}
+};
 
 /** Noul の答えを尤度表に組み直す。値方向の和が 1 になる保証がないため正規化する。 */
-export const parseElicitationResult = (answers: Readonly<Record<string, NoulResponse>>): LikelihoodTable => {
+export const parseElicitationResult = (
+  answers: Readonly<Record<string, NoulResponse>>,
+): LikelihoodTable => {
   const entries: Record<string, Record<string, Record<Species, number>>> = {};
 
   for (const axis of JUDGMENTAL_AXES) {
@@ -144,9 +145,9 @@ export const parseElicitationResult = (answers: Readonly<Record<string, NoulResp
   const table = normalizeTable({ provenance: "elicited from Jev (2-B)", entries });
   validateTable(table);
   return table;
-}
+};
 
 export const elicitLikelihoods = async (client: SystemOneClient): Promise<LikelihoodTable> => {
   const result = await client.systemOne(buildElicitationRequest());
   return parseElicitationResult(result.answers as Readonly<Record<string, NoulResponse>>);
-}
+};
