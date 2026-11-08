@@ -69,8 +69,8 @@ API 契約・プリミティブ・SDK の一次情報は https://docs.typesafe.a
 
 ### 質問が互いを見られない性質を利用する
 
-TypeSafe は 1 リクエスト内の質問を並列に評価し、質問は互いの答えを参照できない。
-これは本件の設計要件（軸ごとの判断が他の軸に引きずられないこと）とそのまま一致する。
+質問が互いの答えを参照できないことは、軸ごとの判断が他の軸に引きずられては
+ならないという本件の要件とそのまま一致する。
 軸ごとに別リクエストを投げる必要はなく、1 リクエストに全軸を載せてよい。
 
 ### 構成
@@ -342,25 +342,7 @@ $z$ のみを **Jev ではない別モデル**に渡し、
 - API 呼び出しはインタフェースで包む。キーが無い環境では記録済みレスポンスの再生に
   切り替わるため、キーの有無にかかわらずテストが通る
 - 合成は外部 API に依存しない純関数として実装し、手計算値と突き合わせて検算する
-- 画像を送る場合は 280–1568 px/辺にリサイズし、`TypeSafe-Danger-Zone-Images: true` を付ける
-
-```
-docs/problem-definition.md   本ドキュメント
-docs/results.md              実験結果（本ドキュメント確定後に作成）
-src/axes.ts                  軸とグループの定義
-src/likelihood.ts            尤度表 P(z|y)。2-A の数値
-src/phrases.ts               軸の値の自然文記述。Stage 1 と 2-B が共有する
-src/infer.ts                 合成（§5）。純関数
-src/stage1/extractor.ts      Stage 1 の共通定義。リーク条件と禁止語
-src/stage1/jev.ts            1-B: Jev の Choice で enum を直接取る
-src/stage1/vlm.ts            1-A: 自由記述する VLM
-src/stage2/elicit.ts         2-B: Jev に尤度を答えさせる
-src/typesafe/client.ts       SDK ラッパと記録・再生
-src/cli/explain.ts           手打ち特徴から事後確率と寄与内訳を表示
-src/cli/record.ts            2-B を実行して応答を記録し、2-A と比較
-fixtures/                    記録済みレスポンス
-eval/                        検証セットと評価スクリプト
-```
+- 画像は §3 の制約に合わせてリサイズし、所定のヘッダを付けて送る
 
 ## 10. 未決事項
 

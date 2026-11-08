@@ -9,7 +9,7 @@
  */
 
 import { JUDGMENTAL_AXES } from "../axes.ts";
-import { HAND_LIKELIHOODS, logLikelihoodRatio } from "../likelihood.ts";
+import { HAND_LIKELIHOODS, clip, logLikelihoodRatio } from "../likelihood.ts";
 import type { LikelihoodTable } from "../likelihood.ts";
 import { elicitLikelihoods } from "../stage2/elicit.ts";
 import { createDefaultClient } from "../typesafe/client.ts";
@@ -30,6 +30,8 @@ const compare = (hand: LikelihoodTable, jev: LikelihoodTable): void => {
 
   for (const axis of JUDGMENTAL_AXES) {
     for (const value of axis.values) {
+      // クリップ後の値を表示する。log 尤度比はクリップ後から計算されるので、
+      // 生の値を並べると表と logLR が食い違って見える。
       const h = hand.entries[axis.id]![value.id]!;
       const j = jev.entries[axis.id]![value.id]!;
       const hlr = logLikelihoodRatio(hand, axis.id, value.id);
@@ -40,8 +42,8 @@ const compare = (hand: LikelihoodTable, jev: LikelihoodTable): void => {
         maxGapAt = `${axis.id}.${value.id}`;
       }
       console.log(
-        `${pad(`${axis.id}.${value.id}`, 20)} ${pad(`${num(h.cat)} /${num(h.tanuki)}`, 16)} ` +
-          `${pad(`${num(j.cat)} /${num(j.tanuki)}`, 16)} ${pad(num(hlr), 11)} ` +
+        `${pad(`${axis.id}.${value.id}`, 20)} ${pad(`${num(clip(h.cat))} /${num(clip(h.tanuki))}`, 16)} ` +
+          `${pad(`${num(clip(j.cat))} /${num(clip(j.tanuki))}`, 16)} ${pad(num(hlr), 11)} ` +
           `${pad(num(jlr), 11)} ${num(gap)}`,
       );
     }
