@@ -41,7 +41,8 @@ export const buildDescriptionPrompt = (
   lines.push("");
   lines.push("制約:");
   lines.push("- 対象の名前・作品名を書かない。推測も書かない");
-  lines.push("- 色、身に着けているもの、持ち物には言及しない");
+  lines.push("- 色の名前を書かない。白い・黒い・明るい・暗いは書いてよい");
+  lines.push("- 身に着けているもの、持ち物には言及しない");
   lines.push("- 形、比率、輪郭、向きだけを書く");
   lines.push("- 分類しない。「長い」「短い」で片付けず、何に対してどれくらいかを書く");
   lines.push("- 画像から読み取れることだけを書く。この種はこうだという一般論を書かない");

@@ -40,7 +40,7 @@ test("記述と null を読み分ける", () => {
 
 // 禁止語が混ざった記述は量子化段に渡してはならない（仕様 §6）。
 test("禁止語が混ざった部位を列挙する", () => {
-  const { leaked } = parseDescription('{"C1": "黒褐色の領域", "C2": "丸い"}', ["C1", "C2"]);
+  const { leaked } = parseDescription('{"C1": "青みがかった領域", "C2": "丸い"}', ["C1", "C2"]);
   assert.deepEqual(leaked, ["C1"]);
 });
 

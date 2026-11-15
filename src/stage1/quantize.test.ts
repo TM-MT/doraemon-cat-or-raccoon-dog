@@ -32,7 +32,7 @@ test("選択肢は軸の言語化をそのまま使う", () => {
 
 // 禁止語を含む記述を渡すと、この段が同一性を知りうる（仕様 §6）。
 test("禁止語を含む記述は渡さない", () => {
-  assert.throws(() => buildQuantizationRequest({ C1: "黒褐色の領域" }, ["C1"]), /禁止語/);
+  assert.throws(() => buildQuantizationRequest({ C1: "青みがかった領域" }, ["C1"]), /禁止語/);
 });
 
 test("回答を分布にし、記述の無い部位は欠損にする", () => {

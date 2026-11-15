@@ -67,6 +67,14 @@ test("assertNameBlind が禁止語を検出する", () => {
   assert.doesNotThrow(() => assertNameBlind("脚が胴の高さに対して短い"));
 });
 
+// C1 は目の周囲の暗い帯状模様で定義されるので、明暗を禁じるとこの軸を記述できない。
+// 対象を指すのは色相であって明暗ではない。
+test("明暗を指す語は禁止語ではない", () => {
+  assert.doesNotThrow(() => assertNameBlind("目の周囲に黒っぽい帯状の領域がある"));
+  assert.doesNotThrow(() => assertNameBlind("白い光の反射点が見える"));
+  assert.throws(() => assertNameBlind("青みがかった領域"), /禁止語/);
+});
+
 test("プロンプトに入る全ての記述に禁止語が含まれていない", () => {
   // 形状の記述に色や所持品の語が混ざると、プロンプト経由でリークする。
   // 検査対象は実際にモデルへ渡る文字列、すなわち軸ラベルと featurePhrase。

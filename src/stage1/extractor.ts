@@ -44,8 +44,11 @@ export interface VlmBackend {
 export type AxisReadings = Readonly<Record<string, ValueDistribution | null>>;
 
 /**
- * プロンプトに現れてはならない語（仕様 §7）。
+ * 現れてはならない語（仕様 §7）。
  * 種の形態と無関係な付属物と、対象を特定しうる語。
+ *
+ * 明暗を指す語は含まない。C1 が「目の周囲の暗い帯状模様」で定義されている以上、
+ * 明暗は軸そのものであり、禁じると当該軸を記述できなくなる。
  */
 export const FORBIDDEN_WORDS: readonly string[] = [
   "ロボット",
@@ -60,8 +63,6 @@ export const FORBIDDEN_WORDS: readonly string[] = [
   "赤",
   "黄",
   "緑",
-  "白",
-  "黒",
 ];
 
 /**
