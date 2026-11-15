@@ -5,14 +5,15 @@
   "description": "ドラえもんの形態が猫とたぬきのどちらの分布に近いかを、観測可能な形状特徴から判定する",
   "type": "module",
   "scripts": {
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"eval/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
     "explain": "node src/cli/explain.ts",
-    "record": "node --env-file-if-exists=.env src/cli/record.ts"
+    "record": "node --env-file-if-exists=.env src/cli/record.ts",
+    "eval": "node eval/run.ts"
   },
   "dependencies": {
     "@typesafe-ai/sdk": "^0.7.0"
