@@ -2,7 +2,7 @@
  * 合格基準と再推定の発動条件（仕様 docs/problem-definition.md §5）。純関数。
  */
 
-import { accuracy, brierScore, layerMetrics, predictedLabel } from "./metrics.ts";
+import { brierScore, layerMetrics, predictedLabel } from "./metrics.ts";
 import type { LayerMetrics, Prediction } from "./metrics.ts";
 
 /** 仕様 §5 の合格基準。 */
@@ -80,7 +80,3 @@ export const triggerDecision = (predictions: readonly Prediction[]): TriggerDeci
 /** 候補の選択に使うデフォルメ層の Brier score（仕様 §5）。 */
 export const selectionScore = (predictions: readonly Prediction[]): number =>
   brierScore(predictions.filter((p) => p.layer === "deformed"));
-
-/** 参考用。層を指定しない全体の accuracy。 */
-export const overallAccuracy = (predictions: readonly Prediction[]): number =>
-  accuracy(predictions);

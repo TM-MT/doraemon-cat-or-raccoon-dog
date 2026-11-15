@@ -1,15 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import {
-  AXES,
-  COMPOSITION_GROUPS,
-  JUDGMENTAL_AXES,
-  axisById,
-  groupById,
-  hasValue,
-} from "./axes.ts";
+import { AXES, COMPOSITION_GROUPS, JUDGMENTAL_AXES, axisById, hasValue } from "./axes.ts";
 import type { JudgmentalAxisId } from "./axes.ts";
+
+const inCompositionGroups = (id: string): boolean =>
+  COMPOSITION_GROUPS.some((group) => group.id === id);
 
 test("軸 id が一意である", () => {
   const ids = AXES.map((a) => a.id);
@@ -53,7 +49,7 @@ test("判定に使わない軸は C2 と E1 である", () => {
 
 test("判定に使う全ての軸が合成グループに属する", () => {
   for (const axis of JUDGMENTAL_AXES) {
-    assert.doesNotThrow(() => groupById(axis.group), `${axis.id} のグループが未定義`);
+    assert.ok(inCompositionGroups(axis.group), `${axis.id} のグループが未定義`);
   }
 });
 
@@ -61,7 +57,7 @@ test("判定に使う全ての軸が合成グループに属する", () => {
 // 仮に誤って JUDGMENTAL_AXES を介さず全軸を合成へ流しても、ここで例外になって気付ける。
 test("判定除外軸のグループは合成グループに存在しない", () => {
   for (const axis of AXES.filter((a) => !a.judgmental)) {
-    assert.throws(() => groupById(axis.group), `${axis.id}`);
+    assert.ok(!inCompositionGroups(axis.group), `${axis.id}`);
   }
 });
 

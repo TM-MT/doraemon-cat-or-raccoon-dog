@@ -184,12 +184,6 @@ export const axisById = (id: string): Axis => {
   return axis;
 };
 
-export const groupById = (id: GroupId): Group => {
-  const group = COMPOSITION_GROUPS.find((g) => g.id === id);
-  if (group === undefined) throw new Error(`unknown composition group: ${id}`);
-  return group;
-};
-
 export const hasValue = (axis: Axis, valueId: string): boolean => {
   return axis.values.some((v) => v.id === valueId);
 };
