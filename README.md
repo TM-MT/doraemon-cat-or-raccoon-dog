@@ -76,6 +76,8 @@ npm run explain -- --help
 | `npm run check`                   | 上記すべて                             |
 | `npm run explain -- <軸>=<値>...` | 事後確率と寄与内訳を表示               |
 | `npm run record`                  | 尤度を推定させて記録し、人手の表と比較 |
+| `npm run eval -- --demo` | 合成データで検証の経路を確認（画像・API 不要） |
+| `npm run eval -- --readings <path>` | 抽出済みの読み取り結果を評価 |
 
 ## API キー
 
@@ -101,5 +103,7 @@ src/stage1/                  特徴抽出（1-A: 自由記述 / 1-B: 型付き�
 src/stage2/elicit.ts         尤度そのものを推定させる（2-B）
 src/typesafe/client.ts       SDK ラッパと記録・再生
 src/cli/                     explain と record
+eval/                        検証と評価（指標・合格判定・再推定・選択・リーク検査）
+eval/images/                 検証画像（コミットしない）
 fixtures/                    記録済みレスポンス
 ```
