@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { JUDGMENTAL_AXES, SPECIES } from "./axes.ts";
 import { HAND_LIKELIHOODS, logLikelihoodRatio } from "./likelihood.ts";
 import type { LikelihoodTable } from "./likelihood.ts";
-import { certain, infer, missing, observed, sigmoid } from "./infer.ts";
+import { certain, effectiveSampleSize, infer, missing, observed, sigmoid } from "./infer.ts";
 import type { Species } from "./axes.ts";
 
 const T = HAND_LIKELIHOODS;
@@ -67,19 +67,73 @@ test("グループ A の3軸を全てたぬき側にしても、独立に積を�
     Math.abs(result.pCat - 0.5) < Math.abs(independentPCat - 0.5),
     `grouped=${result.pCat} independent=${independentPCat}`,
   );
-  // 平均を取っているので、log オッズはちょうど 3 分の 1 になる
-  assert.ok(near(result.logOdds, independentLogOdds / 3));
-  assert.ok(near(result.pCat, 0.1409009, 1e-6), `pCat = ${result.pCat}`);
+  // グループの寄与は 和 / (1 + (k-1)ρ)。k=3, ρ=0.7 なので 2.4 分の 1。
+  assert.ok(near(result.logOdds, independentLogOdds / 2.4));
+  assert.ok(near(result.pCat, 0.0945089, 1e-6), `pCat = ${result.pCat}`);
 });
 
-test("グループ A は何軸観測しても 1 票分の重みしか持たない", () => {
-  // 同じ向きの証拠を 1 軸だけ見た場合と 3 軸見た場合で、log オッズの桁が変わらない。
+test("相関を上げると効きが弱まり、両極端で平均と独立の積に一致する", () => {
+  // 実効標本数の役割を、同じ観測に対する ρ の違いだけで確かめる。
+  const observations = [
+    certain("A1", "short"),
+    certain("A2", "stocky"),
+    certain("A3", "thick_short"),
+  ];
+  const sum = observations.reduce(
+    (s, o) =>
+      s +
+      logLikelihoodRatio(T, o.axisId, Object.keys(o.kind === "observed" ? o.distribution : {})[0]!),
+    0,
+  );
+
+  const redundant = infer(observations, T, { correlations: { A: 1 } });
+  const independent = infer(observations, T, { correlations: { A: 0 } });
+  const actual = infer(observations, T);
+
+  // ρ=1 は平均そのもの、ρ=0 は独立に数えた積と一致する
+  assert.ok(near(redundant.logOdds, sum / 3));
+  assert.ok(near(independent.logOdds, sum));
+
+  // 既定の ρ=0.7 はその間にあり、平均側に寄っている
+  assert.ok(Math.abs(actual.logOdds) > Math.abs(redundant.logOdds));
+  assert.ok(Math.abs(actual.logOdds) < Math.abs(independent.logOdds));
+  assert.ok(Math.abs(actual.logOdds) < 0.5 * Math.abs(independent.logOdds));
+});
+
+test("一致する観測を増やすと効きは増えるが、軸数に比例はしない", () => {
   const one = infer([certain("A2", "stocky")], T);
   const three = infer(
     [certain("A1", "short"), certain("A2", "stocky"), certain("A3", "thick_short")],
     T,
   );
+  assert.ok(Math.abs(three.logOdds) > Math.abs(one.logOdds));
   assert.ok(Math.abs(three.logOdds) < 1.5 * Math.abs(one.logOdds));
+});
+
+test("実効標本数が両極端と退化の場合に正しい", () => {
+  assert.ok(near(effectiveSampleSize(0, 0.7), 0));
+  for (const rho of [0, 0.5, 0.7, 1]) {
+    // 軸が 1 本なら ρ に関わらず 1
+    assert.ok(near(effectiveSampleSize(1, rho), 1), `rho=${rho}`);
+  }
+  assert.ok(near(effectiveSampleSize(3, 1), 1));
+  assert.ok(near(effectiveSampleSize(3, 0), 3));
+  assert.ok(near(effectiveSampleSize(3, 0.7), 1.25));
+  assert.ok(near(effectiveSampleSize(2, 0.7), 2 / 1.7));
+});
+
+test("軸が 1 本のグループは相関の値に影響されない", () => {
+  const base = infer([certain("C1", "absent")], T);
+  for (const rho of [0, 0.5, 1]) {
+    assert.ok(
+      near(infer([certain("C1", "absent")], T, { correlations: { C: rho } }).pCat, base.pCat),
+    );
+  }
+});
+
+test("範囲外の相関を拒否する", () => {
+  assert.throws(() => infer([], T, { correlations: { A: -0.1 } }), /相関が範囲外/);
+  assert.throws(() => infer([], T, { correlations: { A: 1.1 } }), /相関が範囲外/);
 });
 
 // --- 性質 4: 対称性 ---
@@ -176,6 +230,12 @@ test("寄与内訳が全ての合成グループを含み、重み付き和が l
   const b = result.groups.find((g) => g.groupId === "B")!;
   assert.equal(b.axes.length, 0);
   assert.equal(b.weightedLogLR, 0);
+  assert.equal(b.effectiveSampleSize, 0);
+
+  // 寄与内訳に相関と実効標本数が含まれる
+  const a = result.groups.find((g) => g.groupId === "A")!;
+  assert.equal(a.correlation, 0.7);
+  assert.equal(a.effectiveSampleSize, 1);
 });
 
 test("グループ重みを下げると証拠の効きが弱まる", () => {

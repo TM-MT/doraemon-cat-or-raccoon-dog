@@ -24,6 +24,13 @@ export interface Group {
    * 較正が過信側に出た場合にのみ 1 未満へ下げる。
    */
   readonly weight: number;
+  /**
+   * グループ内の軸どうしの相関 ρ（仕様 §4）。
+   * 実効標本数 k / (1 + (k-1)ρ) に使い、グループの寄与に掛ける。
+   * ρ=1 なら軸を何本観測してもグループは 1 票分、ρ=0 なら独立に数える。
+   * 軸が 1 本のグループでは、どの値でも実効標本数は 1 になり結果に影響しない。
+   */
+  readonly correlation: number;
 }
 
 export interface AxisValue {
@@ -50,10 +57,12 @@ export interface Axis {
  * 素直に積を取ると同じ証拠を三重に数えるため、グループ内で平均して 1 票として扱う（§4）。
  */
 export const COMPOSITION_GROUPS = [
-  { id: "A", label: "体のプロポーション", weight: 1.0 },
-  { id: "B", label: "吻（鼻先）", weight: 1.0 },
-  { id: "C", label: "顔の模様", weight: 1.0 },
-  { id: "D", label: "ヒゲ", weight: 1.0 },
+  // A の 3 軸は「丸っこさ」という単一因子の現れ方なので相関が強い。
+  // B・C・D は 1 軸なので correlation は結果に影響しない。
+  { id: "A", label: "体のプロポーション", weight: 1.0, correlation: 0.7 },
+  { id: "B", label: "吻（鼻先）", weight: 1.0, correlation: 1.0 },
+  { id: "C", label: "顔の模様", weight: 1.0, correlation: 1.0 },
+  { id: "D", label: "ヒゲ", weight: 1.0, correlation: 1.0 },
 ] as const satisfies readonly Group[];
 
 export const AXES = [

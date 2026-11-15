@@ -74,7 +74,7 @@ const main = (argv: readonly string[]): number => {
       console.log(`  [${group.groupId}] 観測なし → 寄与 0`);
       continue;
     }
-    console.log(`  [${group.groupId}] 重み ${group.weight}`);
+    console.log(`  [${group.groupId}] 重み ${group.weight} 相関 ${group.correlation}`);
     for (const axis of group.axes) {
       const sign = axis.expectedLogLR >= 0 ? "+" : "";
       console.log(
@@ -85,6 +85,7 @@ const main = (argv: readonly string[]): number => {
     const sign = group.weightedLogLR >= 0 ? "+" : "";
     console.log(
       `      → グループ平均 ${group.meanLogLR.toFixed(4)} ` +
+        `× 実効標本数 ${group.effectiveSampleSize.toFixed(4)} ` +
         `→ 寄与 ${sign}${group.weightedLogLR.toFixed(4)}`,
     );
   }

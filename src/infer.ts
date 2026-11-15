@@ -32,9 +32,13 @@ export interface GroupContribution {
   readonly groupId: GroupId;
   readonly weight: number;
   readonly axes: readonly AxisContribution[];
+  /** グループ内の軸どうしの相関 ρ。 */
+  readonly correlation: number;
+  /** 実効標本数 k / (1 + (k-1)ρ)。観測ゼロなら 0。 */
+  readonly effectiveSampleSize: number;
   /** グループ内の観測済み軸の平均。観測ゼロなら 0。 */
   readonly meanLogLR: number;
-  /** w_g * meanLogLR。これが log オッズに足される量。 */
+  /** w_g * 実効標本数 * meanLogLR。これが log オッズに足される量。 */
   readonly weightedLogLR: number;
 }
 
@@ -53,6 +57,8 @@ export interface InferOptions {
   readonly prior?: number;
   /** グループ重みの上書き。較正で過信が判明した場合にのみ使う。 */
   readonly weights?: Readonly<Partial<Record<GroupId, number>>>;
+  /** グループ内相関の上書き。感度分析に使う。 */
+  readonly correlations?: Readonly<Partial<Record<GroupId, number>>>;
 }
 
 const SUM_TOLERANCE = 1e-6;
@@ -64,6 +70,16 @@ export const logit = (p: number): number => {
 export const sigmoid = (x: number): number => {
   return 1 / (1 + Math.exp(-x));
 };
+
+/**
+ * 相関のある k 本の指標の実効標本数（仕様 §4）。
+ *
+ * 一致する観測を増やしても確信がまったく増えないのを避けるために掛ける。
+ * ρ=1 なら 1（グループは常に 1 票分）、ρ=0 なら k（独立に数える＝証拠の多重計上）。
+ * k が 1 なら ρ に関わらず 1 になる。
+ */
+export const effectiveSampleSize = (count: number, correlation: number): number =>
+  count === 0 ? 0 : count / (1 + (count - 1) * correlation);
 
 /** 観測された軸。分布は合計 1 でなければならない。 */
 export const observed = (axisId: string, distribution: ValueDistribution): Observation => {
@@ -158,12 +174,25 @@ export const infer = (
     }
 
     const weight = options.weights?.[group.id] ?? group.weight;
+    const correlation = options.correlations?.[group.id] ?? group.correlation;
+    if (!(correlation >= 0 && correlation <= 1)) {
+      throw new Error(`グループ内相関が範囲外: ${group.id} = ${correlation}`);
+    }
     const meanLogLR =
       axes.length === 0 ? 0 : axes.reduce((s, a) => s + a.expectedLogLR, 0) / axes.length;
-    const weightedLogLR = weight * meanLogLR;
+    const ess = effectiveSampleSize(axes.length, correlation);
+    const weightedLogLR = weight * ess * meanLogLR;
     logOdds += weightedLogLR;
 
-    groups.push({ groupId: group.id, weight, axes, meanLogLR, weightedLogLR });
+    groups.push({
+      groupId: group.id,
+      weight,
+      correlation,
+      effectiveSampleSize: ess,
+      axes,
+      meanLogLR,
+      weightedLogLR,
+    });
   }
 
   const pCat = sigmoid(logOdds);
