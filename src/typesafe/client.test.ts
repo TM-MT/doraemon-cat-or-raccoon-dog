@@ -72,28 +72,3 @@ test("保存されるファイルに鍵とリクエストと記録時刻が含�
   assert.equal(fixture.request.state, "脚は胴高に対して短い");
   assert.ok(Date.parse(fixture.recordedAt) > 0);
 });
-
-test("画像の base64 は保存時に要約され、鍵は元のリクエストから計算される", async () => {
-  const dir = tempDir();
-  const data = "A".repeat(4096);
-  const withImage = {
-    state: "<photo>",
-    questions: { q: { type: "noul", instructions: "test" } },
-    assets: { "<photo>": { type: "image", format: "png", data_base64: data } },
-  } as unknown as SystemOneRequest<Questions>;
-
-  await createRecordingClient(stubClient({ answers: {} }), dir).systemOne(withImage);
-  const fixture = JSON.parse(readFileSync(join(dir, readdirSync(dir)[0]!), "utf8"));
-
-  // base64 本体は保存されない（リポジトリを肥大させないため）
-  assert.ok(!JSON.stringify(fixture.request).includes(data));
-  assert.match(
-    fixture.request.assets["<photo>"].data_base64,
-    /^<4096 bytes, sha256:[0-9a-f]{16}>$/,
-  );
-
-  // 鍵は要約前のリクエストから計算されるので、再生で引き当てられる
-  assert.equal(fixture.key, fixtureKey(withImage));
-  const replayed = await createFixtureClient(dir).systemOne(withImage);
-  assert.deepEqual(replayed, { answers: {} });
-});

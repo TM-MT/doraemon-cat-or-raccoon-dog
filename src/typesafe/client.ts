@@ -17,9 +17,6 @@ import type {
   SystemOneResult,
 } from "@typesafe-ai/sdk";
 
-/** 画像を含むリクエストに必要なヘッダ。 */
-export const DANGER_ZONE_IMAGES_HEADER = "TypeSafe-Danger-Zone-Images";
-
 /** モデルは https://docs.typesafe.ai を参照。 */
 export const DEFAULT_MODEL = "jev-latest";
 
@@ -50,31 +47,6 @@ export const fixtureKey = (request: SystemOneRequest<Questions>): string => {
   return createHash("sha256").update(stableStringify(request)).digest("hex").slice(0, 32);
 };
 
-/**
- * フィクスチャに保存する際、画像の base64 を要約に置き換える。
- * フィクスチャの可読性を保ち、リポジトリを肥大させないため。
- * 鍵は置換前のリクエスト全体から計算するので、再生時の同一性は保たれる。
- */
-const summarizeRequest = (request: SystemOneRequest<Questions>): unknown => {
-  const assets = request.assets;
-  if (assets === undefined) return request;
-  const elided: Record<string, unknown> = {};
-  for (const [name, asset] of Object.entries(assets)) {
-    const data = (asset as { data_base64?: string }).data_base64;
-    elided[name] =
-      data === undefined
-        ? asset
-        : {
-            ...asset,
-            data_base64: `<${data.length} bytes, sha256:${createHash("sha256")
-              .update(data)
-              .digest("hex")
-              .slice(0, 16)}>`,
-          };
-  }
-  return { ...request, assets: elided };
-};
-
 interface FixtureFile {
   readonly key: string;
   readonly recordedAt: string;
@@ -92,17 +64,7 @@ export const createLiveClient = (config: { apiKey?: string } = {}): SystemOneCli
     systemOne: async <const Q extends Questions>(
       request: SystemOneRequest<Q>,
       options?: RequestOptions,
-    ): Promise<SystemOneResult<Q>> => {
-      // 画像を含むリクエストだけヘッダを付ける。
-      const needsImageHeader = request.assets !== undefined;
-      const merged: RequestOptions = {
-        ...options,
-        ...(needsImageHeader
-          ? { headers: { [DANGER_ZONE_IMAGES_HEADER]: "true", ...options?.headers } }
-          : {}),
-      };
-      return await client.systemOne(request, merged);
-    },
+    ): Promise<SystemOneResult<Q>> => await client.systemOne(request, options),
   };
 };
 
@@ -143,7 +105,7 @@ export const createRecordingClient = (
       const fixture: FixtureFile = {
         key,
         recordedAt: new Date().toISOString(),
-        request: summarizeRequest(request as SystemOneRequest<Questions>),
+        request,
         result,
       };
       writeFileSync(join(dir, `${key}.json`), `${JSON.stringify(fixture, null, 2)}\n`, "utf8");
@@ -153,15 +115,45 @@ export const createRecordingClient = (
 };
 
 /**
+ * 控えがあればそれを返し、無ければ呼んで控える。
+ * API の利用枠が限られるので、同じリクエストを投げ直さない。
+ */
+export const createCachingClient = (
+  inner: SystemOneClient,
+  dir: string = DEFAULT_FIXTURE_DIR,
+): SystemOneClient => {
+  const replay = createFixtureClient(dir);
+  const record = createRecordingClient(inner, dir);
+  return {
+    systemOne: async <const Q extends Questions>(
+      request: SystemOneRequest<Q>,
+      options?: RequestOptions,
+    ): Promise<SystemOneResult<Q>> => {
+      try {
+        return await replay.systemOne(request);
+      } catch {
+        // 控えが無い。呼びに行く。
+      }
+      return await record.systemOne(request, options);
+    },
+  };
+};
+
+/**
  * 既定のクライアント。
  * TYPESAFE_API_KEY が無ければフィクスチャ再生になるので、キー無しでもテストが走る。
  */
 export const createDefaultClient = (
-  options: { readonly record?: boolean; readonly fixtureDir?: string } = {},
+  options: {
+    readonly record?: boolean;
+    readonly cache?: boolean;
+    readonly fixtureDir?: string;
+  } = {},
 ): SystemOneClient => {
   const dir = options.fixtureDir ?? DEFAULT_FIXTURE_DIR;
   const apiKey = process.env["TYPESAFE_API_KEY"];
   if (apiKey === undefined || apiKey === "") return createFixtureClient(dir);
   const live = createLiveClient({ apiKey });
+  if (options.cache === true) return createCachingClient(live, dir);
   return options.record === true ? createRecordingClient(live, dir) : live;
 };

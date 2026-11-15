@@ -23,13 +23,25 @@ export type Condition =
   | { readonly kind: "L1" }
   | { readonly kind: "L2" };
 
+/**
+ * Stage 1 に渡す画像。形式は PNG / JPEG に限る。
+ * 送る前の縮小と向きの補正は呼び出し側の責任（eval/prepare.ts）。
+ */
+export interface SubjectImage {
+  readonly format: "png" | "jpeg";
+  readonly bytes: Uint8Array;
+}
+
+/** 画像を見るモデルの差込口。プロンプトの組み立てと出力の解釈は呼び出し側が持つ。 */
+export interface VlmBackend {
+  /** モデルを区別する名前。応答の控えの鍵に入る。 */
+  readonly name: string;
+  /** プロンプトと画像を渡し、生のテキストを受け取る。 */
+  readonly describe: (prompt: string, image: SubjectImage) => Promise<string>;
+}
+
 /** 軸 id → 値の確率分布。null は観測できなかったことを表す。 */
 export type AxisReadings = Readonly<Record<string, ValueDistribution | null>>;
-
-export interface FeatureExtractor {
-  /** 全軸（判定除外の E1 を含む）を読む。E1 はリーク検査にのみ使う。 */
-  readonly extract: (condition: Condition) => Promise<AxisReadings>;
-}
 
 /**
  * プロンプトに現れてはならない語（仕様 §7）。
@@ -75,6 +87,13 @@ export const toObservations = (readings: AxisReadings): Observation[] =>
       ? missing(axis.id)
       : observed(axis.id, distribution);
   });
+
+/** 自由記述するモデルは JSON をコードフェンスで囲むことがある。 */
+export const unfence = (raw: string): string => {
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("```")) return trimmed;
+  return trimmed.replace(/^```[a-zA-Z]*\r?\n?/, "").replace(/\r?\n?```$/, "");
+};
 
 /** 読み取り結果の各分布を検証する。null（欠損）は検証対象外。 */
 export const validateReadings = (readings: AxisReadings): void => {

@@ -4,5 +4,11 @@ node_modules/
 # リポジトリを肥大させないため。正解ラベルと層は eval/dataset.ts に持つ。
 eval/images/
 
+# モデルの応答の控え。画像から作る鍵なので、画像が無ければ引けない
+eval/cache/
+
+# 記録済みレスポンス。手元で再生するための控えで、鍵があれば作り直せる
+fixtures/
+
 # API キー
 .env

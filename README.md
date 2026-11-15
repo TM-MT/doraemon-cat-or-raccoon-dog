@@ -7,8 +7,10 @@
 
 ```mermaid
 flowchart LR
-    X[画像] --> S1[Stage 1<br/>特徴抽出<br/>name-blind]
-    S1 --> Z["中間表現 z<br/>部位ごとの形状カテゴリ<br/>（画像と名前はここで捨てる）"]
+    X[画像] --> S1A[記述段<br/>部位ごとの形状を書く<br/>name-blind]
+    S1A --> T["記述<br/>テキスト<br/>（画像はここで捨てる）"]
+    T --> S1B[量子化段<br/>記述を選択肢に当てる<br/>画像を見ない]
+    S1B --> Z["中間表現 z<br/>部位ごとの形状カテゴリ"]
     Z --> S2[Stage 2<br/>尤度表で合成<br/>決定的]
     S2 --> P["P(cat) / P(tanuki)<br/>＋ 軸ごとの寄与内訳"]
 ```
@@ -16,7 +18,9 @@ flowchart LR
 問題の定義、軸と尤度表、合格基準は
 [`docs/problem-definition.md`](docs/problem-definition.md) にある。
 
-判定には [TypeSafe](https://docs.typesafe.ai) の System One モデル Jev を使う。
+画像を見るのは記述段だけで、Gemini Flash Lite を使う。
+記述を選択肢に当てる量子化段と、尤度表を推定させる 2-B には
+[TypeSafe](https://docs.typesafe.ai) の System One モデル Jev を使う。
 
 ## セットアップ
 
@@ -76,19 +80,20 @@ npm run explain -- --help
 | `npm run check`                   | 上記すべて                             |
 | `npm run explain -- <軸>=<値>...` | 事後確率と寄与内訳を表示               |
 | `npm run record`                  | 尤度を推定させて記録し、人手の表と比較 |
+| `npm run describe -- <画像>...` | 記述段だけを走らせて記述を見る |
+| `npm run extract -- --layer real --label tanuki <画像>...` | 画像から読み取り結果を抽出。応答は控えるので二度目は API を呼ばない |
 | `npm run eval -- --demo` | 合成データで検証の経路を確認（画像・API 不要） |
 | `npm run eval -- --readings <path>` | 抽出済みの読み取り結果を評価 |
 
 ## API キー
 
-`TYPESAFE_API_KEY` を設定すると Jev を実際に呼ぶ。
+`GEMINI_API_KEY` は特徴抽出に、`TYPESAFE_API_KEY` は尤度の推定に要る。
 キーは `.env` に書く。コマンドラインに直接渡すとシェルの履歴に残るため。
 `.env` は gitignore されている。
 
 ```sh
 cp .env.example .env
-# TYPESAFE_API_KEY を設定
-npm run record
+# エディタで開いてキーを設定する
 ```
 
 ## ディレクトリ構成
@@ -99,11 +104,11 @@ src/axes.ts                  軸とグループの定義
 src/likelihood.ts            尤度表 P(z|y)
 src/phrases.ts               軸の値の自然文記述
 src/infer.ts                 事後確率の合成。純関数
-src/stage1/                  特徴抽出（1-A: 自由記述 / 1-B: 型付き選択肢）
+src/stage1/                  記述段（Gemini が画像を見る）と量子化段（Jev がテキストだけ見る）
 src/stage2/elicit.ts         尤度そのものを推定させる（2-B）
 src/typesafe/client.ts       SDK ラッパと記録・再生
 src/cli/                     explain と record
-eval/                        検証と評価（指標・合格判定・再推定・選択・リーク検査）
+eval/                        検証と評価（画像の前処理・抽出・指標・合格判定・再推定・選択）
 eval/images/                 検証画像（コミットしない）
 fixtures/                    記録済みレスポンス
 ```
