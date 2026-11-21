@@ -63,8 +63,8 @@ test("logLikelihoodRatio が手計算と一致する", () => {
   assert.ok(
     Math.abs(logLikelihoodRatio(HAND_LIKELIHOODS, "A1", "short") - Math.log(0.15 / 0.85)) < 1e-12,
   );
-  // C1.absent: P(absent|cat) = 0.90, P(absent|tanuki) = 0.10 → 猫寄りに強く効く
-  assert.ok(Math.abs(logLikelihoodRatio(HAND_LIKELIHOODS, "C1", "absent") - Math.log(9)) < 1e-12);
+  // C1.absent: P(absent|cat) = 0.60, P(absent|tanuki) = 0.10 → 猫寄りに強く効く
+  assert.ok(Math.abs(logLikelihoodRatio(HAND_LIKELIHOODS, "C1", "absent") - Math.log(6)) < 1e-12);
 });
 
 test("尤度比の符号が仕様の向きと一致する", () => {

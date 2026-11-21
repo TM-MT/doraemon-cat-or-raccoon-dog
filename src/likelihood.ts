@@ -56,9 +56,11 @@ export const HAND_LIKELIHOODS: LikelihoodTable = {
       flat: { cat: 0.85, tanuki: 0.15 },
       protruding: { cat: 0.15, tanuki: 0.85 },
     },
+    // 猫側が高いのは、目の周囲に濃い模様を持つ個体（キジトラ系、ポイント系）が
+    // 珍しくないため。模様があってもたぬきとは限らないが、無ければ猫である。
     C1: {
-      present: { cat: 0.1, tanuki: 0.9 },
-      absent: { cat: 0.9, tanuki: 0.1 },
+      present: { cat: 0.4, tanuki: 0.9 },
+      absent: { cat: 0.6, tanuki: 0.1 },
     },
     D1: {
       prominent: { cat: 0.9, tanuki: 0.35 },

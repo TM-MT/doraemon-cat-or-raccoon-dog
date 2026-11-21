@@ -36,11 +36,11 @@ test("全ての軸が欠損でも 0.5 のまま", () => {
 
 // --- 性質 2: 単一軸の one-hot が手計算と一致すること ---
 
-test("C1.absent 単独で pCat = 0.9（手計算値）", () => {
-  // P(absent|cat)=0.90, P(absent|tanuki)=0.10 → LR=9 → 事後オッズ 9 → 0.9
+test("C1.absent 単独で手計算値と一致", () => {
+  // P(absent|cat)=0.60, P(absent|tanuki)=0.10 → LR=6 → 事後オッズ 6 → 6/7
   const result = infer([certain("C1", "absent")], T);
-  assert.ok(near(result.pCat, 0.9), `pCat = ${result.pCat}`);
-  assert.ok(near(result.logOdds, Math.log(9)));
+  assert.ok(near(result.pCat, 6 / 7), `pCat = ${result.pCat}`);
+  assert.ok(near(result.logOdds, Math.log(6)));
 });
 
 test("A1.short 単独で手計算値と一致", () => {

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import { AXES, JUDGMENTAL_AXES } from "../axes.ts";
-import { infer } from "../infer.ts";
+import { certain, infer } from "../infer.ts";
 import { featurePhrase } from "../phrases.ts";
 import { HAND_LIKELIHOODS } from "../likelihood.ts";
 import { assertNameBlind, toObservations, validateReadings } from "./extractor.ts";
@@ -34,7 +34,9 @@ test("E1 を含む読み取り結果でも合成が通る", () => {
   // 安全に合成できることを結合として確認する。
   const readings: AxisReadings = { E1: { absent: 1 }, C1: { absent: 1 } };
   const result = infer(toObservations(readings), HAND_LIKELIHOODS);
-  assert.ok(Math.abs(result.pCat - 0.9) < 1e-9);
+  // E1 が落ちるので、C1 だけを渡したときと同じになる
+  const c1Only = infer([certain("C1", "absent")], HAND_LIKELIHOODS);
+  assert.ok(Math.abs(result.pCat - c1Only.pCat) < 1e-9);
 });
 
 test("null の軸は欠損になる", () => {
