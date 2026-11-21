@@ -73,7 +73,7 @@ const baseTables = async (): Promise<BaseTable[]> => {
 
   let elicited: LikelihoodTable | undefined;
   try {
-    elicited = await elicitLikelihoods(createDefaultClient());
+    elicited = await elicitLikelihoods(createDefaultClient({ cache: true }));
   } catch (error) {
     console.log(
       `2-B は使えない（${error instanceof Error ? error.message.split("\n")[0] : error}）`,

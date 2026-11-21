@@ -15,7 +15,7 @@
     "record": "node --env-file-if-exists=.env src/cli/record.ts",
     "describe": "node --env-file-if-exists=.env eval/describe.ts",
     "extract": "node --env-file-if-exists=.env eval/extract.ts",
-    "eval": "node eval/run.ts"
+    "eval": "node --env-file-if-exists=.env eval/run.ts"
   },
   "dependencies": {
     "@google/genai": "^3.3.0",
