@@ -141,6 +141,44 @@ export interface PreparedImage {
 export const preparedPath = (directory: string, id: string, format: ImageFormat): string =>
   join(directory, `${id}.${format === "png" ? "png" : "jpg"}`);
 
+/** 覆い隠す矩形。画像の幅・高さに対する割合で持つ。縮小しても位置がずれない。 */
+export interface MaskBox {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface PrepareOptions {
+  /** 色相を落とす（抽出条件 L2）。 */
+  readonly grayscale?: boolean;
+  /** 覆い隠す領域（抽出条件 L2 の鈴・ポケット）。 */
+  readonly masks?: readonly MaskBox[];
+}
+
+/**
+ * マスクを ImageMagick の引数にする。
+ * 塗り色は中間の灰にする。白や黒だと明暗の記述（C1）に影響が出る。
+ */
+const maskArguments = (
+  masks: readonly MaskBox[],
+  width: number,
+  height: number,
+): readonly string[] => {
+  if (masks.length === 0) return [];
+  const rectangles = masks.map((box) => {
+    for (const [name, v] of Object.entries(box)) {
+      if (!(v >= 0 && v <= 1)) throw new Error(`マスクの ${name} が 0–1 の外: ${v}`);
+    }
+    const x0 = Math.round(box.x * width);
+    const y0 = Math.round(box.y * height);
+    const x1 = Math.round((box.x + box.width) * width);
+    const y1 = Math.round((box.y + box.height) * height);
+    return `rectangle ${x0},${y0} ${x1},${y1}`;
+  });
+  return ["-fill", "gray50", "-draw", rectangles.join(" ")];
+};
+
 /**
  * 画像を 1 枚前処理して destination に書く。
  * 画素を起こし、寸法を決め、透過を白で埋め、メタデータを落とす。
@@ -150,6 +188,7 @@ export const prepareImage = (
   bytes: Uint8Array,
   source: string,
   destination: string,
+  options: PrepareOptions = {},
 ): PreparedImage => {
   const size = imageSize(bytes);
   const { width, height } = plannedSize(size.width, size.height);
@@ -164,6 +203,10 @@ export const prepareImage = (
     "white",
     "-alpha",
     "remove",
+    "-alpha",
+    "off",
+    ...(options.grayscale === true ? ["-colorspace", "Gray"] : []),
+    ...maskArguments(options.masks ?? [], width, height),
     "-alpha",
     "off",
     "-strip",
@@ -181,13 +224,20 @@ export interface PreparedSubject {
   readonly sourceBytes: number;
 }
 
-/** 画像をまとめて前処理する。id はファイル名から取る。 */
-export const prepareAll = (files: readonly string[], directory: string): PreparedSubject[] =>
+/**
+ * 画像をまとめて前処理する。id はファイル名から取る。
+ * optionsFor は画像ごとに前処理を変えるために使う（L2 のマスクは画像ごとに違う）。
+ */
+export const prepareAll = (
+  files: readonly string[],
+  directory: string,
+  optionsFor: (id: string) => PrepareOptions = () => ({}),
+): PreparedSubject[] =>
   files.map((file) => {
     const id = basename(file, extname(file));
     const bytes = readFileSync(file);
     const format = imageSize(bytes).format;
-    const prepared = prepareImage(bytes, file, preparedPath(directory, id, format));
+    const prepared = prepareImage(bytes, file, preparedPath(directory, id, format), optionsFor(id));
     return {
       id,
       image: { format, bytes: readFileSync(prepared.path) },

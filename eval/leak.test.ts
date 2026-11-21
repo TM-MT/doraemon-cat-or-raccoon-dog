@@ -111,6 +111,7 @@ test("確信度の降順に並べ替える", () => {
 // 仕様 §6: 耳情報がリークにどれだけ寄与するかを定量化する。
 test("耳情報を足すと対象が特定されるようになる例を測れる", async () => {
   const backend: ReverseGuessBackend = {
+    name: "stub",
     guess: async (readings) =>
       "E1" in readings ? guesses(["対象", 0.8], ["猫A", 0.1]) : guesses(["猫A", 0.5], ["猫B", 0.3]),
   };

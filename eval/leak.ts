@@ -7,9 +7,11 @@
 
 import { ALL_AXIS_IDS, JUDGMENTAL_AXIS_IDS, axisById } from "../src/axes.ts";
 import type { AxisReadings, Condition } from "../src/stage1/extractor.ts";
+import type { GuessCandidate, ReverseGuessBackend } from "../src/stage1/reverse-guess.ts";
 import type { ValueDistribution } from "../src/infer.ts";
 
 export type ConditionKind = Condition["kind"];
+export type { GuessCandidate, ReverseGuessBackend };
 
 /** 分布の最尤値。観測できていなければ null。 */
 export const argmaxValue = (distribution: ValueDistribution | null | undefined): string | null => {
@@ -91,16 +93,6 @@ export const withExcludedAxes = (
   }
   return out;
 };
-
-export interface GuessCandidate {
-  readonly name: string;
-  readonly confidence: number;
-}
-
-export interface ReverseGuessBackend {
-  /** 中間表現だけを渡し、どのキャラクターかを確信度付きで答えさせる。 */
-  readonly guess: (readings: AxisReadings) => Promise<readonly GuessCandidate[]>;
-}
 
 /** 仕様 §6 が求める候補数。 */
 export const TOP_K = 5;

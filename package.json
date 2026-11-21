@@ -16,7 +16,8 @@
     "describe": "node --env-file-if-exists=.env eval/describe.ts",
     "extract": "node --env-file-if-exists=.env eval/extract.ts",
     "eval": "node --env-file-if-exists=.env eval/run.ts",
-    "judge": "node --env-file-if-exists=.env eval/judge.ts"
+    "judge": "node --env-file-if-exists=.env eval/judge.ts",
+    "leakcheck": "node --env-file-if-exists=.env eval/leakcheck.ts"
   },
   "dependencies": {
     "@google/genai": "^3.3.0",
