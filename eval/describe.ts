@@ -21,7 +21,11 @@ import { MAX_SIDE, prepareAll, preparationLine } from "./prepare.ts";
 const main = async (argv: readonly string[]): Promise<number> => {
   const outIndex = argv.indexOf("--out");
   const out = outIndex < 0 ? undefined : argv[outIndex + 1];
-  const files = argv.filter((arg, i) => !arg.startsWith("--") && i !== outIndex + 1);
+  // --out が無いと outIndex は -1 になる。素朴に i !== outIndex + 1 と書くと
+  // 先頭の引数が常に落ちる。
+  const files = argv.filter(
+    (arg, i) => !arg.startsWith("--") && !(outIndex >= 0 && i === outIndex + 1),
+  );
   if (files.length === 0) {
     console.error("使い方: node eval/describe.ts [--out <path>] <画像>...");
     return 1;
