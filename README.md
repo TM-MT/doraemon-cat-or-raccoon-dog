@@ -15,8 +15,8 @@ flowchart LR
     S2 --> P["P(cat) / P(tanuki)<br/>＋ 軸ごとの寄与内訳"]
 ```
 
-問題の定義、軸と尤度表、合格基準は
-[`docs/problem-definition.md`](docs/problem-definition.md) にある。
+問いと軸、合格基準は [`docs/problem-definition.md`](docs/problem-definition.md)、
+尤度表・合成規則・検証とリーク検査の手続きは [`docs/method.md`](docs/method.md) にある。
 
 画像を見るのは記述段だけで、Gemini Flash Lite を使う。
 記述を選択肢に当てる量子化段と、尤度表を推定させる 2-B には
@@ -39,7 +39,7 @@ npm run explain -- A1=short A2=stocky A3=thick_short
 ```
 
 ```
-尤度表: hand-authored (spec §3, real-animal basis)
+尤度表: hand-authored (method §2, real-animal basis)
 事前  : P(cat) = 0.500
 
 寄与内訳 (正 = 猫寄り, 負 = たぬき寄り):
@@ -99,7 +99,8 @@ cp .env.example .env
 ## ディレクトリ構成
 
 ```
-docs/problem-definition.md   問題定義。軸・尤度表・合格基準
+docs/problem-definition.md   問題定義。問い・軸・合格基準
+docs/method.md               手法。尤度表・合成規則・検証とリーク検査の手続き
 src/axes.ts                  軸とグループの定義
 src/likelihood.ts            尤度表 P(z|y)
 src/phrases.ts               軸の値の自然文記述

@@ -1,12 +1,12 @@
 /**
- * 判定対象にかける（仕様 docs/problem-definition.md §5 の選択手続きの後）。
+ * 判定対象にかける（仕様 docs/method.md §4 の選択手続きの後）。
  *
  *   npm run judge -- <画像>...
  *
  * `eval/extract.ts` と同じ経路を通るが、正解ラベルを取らない。
  * 対象には正解が無いので、正解数も Brier も出さない。出るのは P(cat) だけ。
  *
- * 尤度表は §5 の手続きが選んだものを使う。表の選択は一度だけ行い、
+ * 尤度表は 手法 §4 の手続きが選んだものを使う。表の選択は一度だけ行い、
  * ここでの結果を見てから選び直してはならない。
  */
 
@@ -26,10 +26,10 @@ import { quantize } from "../src/stage1/quantize.ts";
 import { createDefaultClient } from "../src/typesafe/client.ts";
 import { MAX_SIDE, prepareAll, preparationLine } from "./prepare.ts";
 
-/** §5 が選んだ尤度表。 */
+/** 手法 §4 が選んだ尤度表。 */
 const SELECTED = HAND_LIKELIHOODS;
 
-/** 禁止語を含む記述は量子化段に渡せないので、その部位を欠損にする（仕様 §6）。 */
+/** 禁止語を含む記述は量子化段に渡せないので、その部位を欠損にする（手法 §1）。 */
 const dropLeaked = (descriptions: Descriptions, leaked: readonly string[]): Descriptions =>
   Object.fromEntries(
     Object.entries(descriptions).map(([axisId, text]) => [

@@ -1,5 +1,5 @@
 /**
- * デフォルメ層からの尤度の再推定と、尤度表の合成（仕様 docs/problem-definition.md §5）。
+ * デフォルメ層からの尤度の再推定と、尤度表の合成（仕様 docs/method.md §4）。
  * 純関数。
  */
 
@@ -17,10 +17,10 @@ export interface LabeledReading {
   readonly readings: AxisReadings;
 }
 
-/** 仕様 §5 の既定の擬似観測数。 */
+/** 手法 §4 の既定の擬似観測数。 */
 export const DEFAULT_KAPPA = 5;
 
-/** 感度分析で併記する擬似観測数（仕様 §5）。 */
+/** 感度分析で併記する擬似観測数（手法 §4）。 */
 export const KAPPA_SENSITIVITY: readonly number[] = [2, 5, 10];
 
 /**
@@ -80,7 +80,7 @@ export const reestimate = (
 };
 
 /**
- * 二つの尤度表の log 空間平均（仕様 §5 の第三の候補）。
+ * 二つの尤度表の log 空間平均（手法 §4 の第三の候補）。
  * 幾何平均を取ったあと、軸と種ごとに正規化して条件付き分布に戻す。
  */
 export const logMeanTable = (a: LikelihoodTable, b: LikelihoodTable): LikelihoodTable => {

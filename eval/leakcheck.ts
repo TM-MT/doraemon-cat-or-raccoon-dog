@@ -1,5 +1,5 @@
 /**
- * リーク検査を走らせる（仕様 docs/problem-definition.md §6）。
+ * リーク検査を走らせる（仕様 docs/method.md §5）。
  *
  *   npm run leakcheck -- --target ドラえもん <画像>...
  *
@@ -34,7 +34,7 @@ const mean = (xs: readonly number[]): number => xs.reduce((s, x) => s + x, 0) / 
 const CONDITIONS = ["L0", "L1", "L2"] as const;
 type ConditionName = (typeof CONDITIONS)[number];
 
-/** 禁止語を含む記述は量子化段に渡せない（仕様 §6）。 */
+/** 禁止語を含む記述は量子化段に渡せない（手法 §1）。 */
 const dropLeaked = (descriptions: Descriptions, leaked: readonly string[]): Descriptions =>
   Object.fromEntries(
     Object.entries(descriptions).map(([axisId, text]) => [
@@ -165,7 +165,7 @@ const main = async (argv: readonly string[]): Promise<number> => {
   }
 
   console.log("");
-  console.log("=== 合格基準（§6）===");
+  console.log("=== 合格基準（問題定義 §5）===");
   console.log(
     allPassed
       ? `L1 / L2 の z（E1 なし）で、逆当て上位 ${TOP_K} に対象が入らなかった。合格。`

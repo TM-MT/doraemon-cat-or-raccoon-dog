@@ -1,6 +1,6 @@
 /**
  * 記述段: 画像を見たモデルに部位ごとの形状を書かせる
- * （仕様 docs/problem-definition.md §7）。
+ * （仕様 docs/method.md §1）。
  *
  * ここでは分類も確率も求めない。選択肢の語彙を見せると、それに合わせて
  * 書かれてしまい、量子化段が読む材料が選択肢そのものになる。
@@ -68,7 +68,7 @@ export type Descriptions = Readonly<Record<string, string | null>>;
 
 /**
  * 記述段の出力を読む。
- * 禁止語が混ざった記述は量子化段に渡してはならないので、ここで列挙する（仕様 §6）。
+ * 禁止語が混ざった記述は量子化段に渡してはならないので、ここで列挙する（手法 §1）。
  */
 export const parseDescription = (
   raw: string,

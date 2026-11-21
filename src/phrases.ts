@@ -29,7 +29,7 @@ const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>
     present: "目の周囲に暗い帯状の模様がある",
     absent: "目の周囲に暗い帯状の模様がない",
   },
-  // C2 は判定に使わないが、リーク検査のために抽出する（仕様 §6）。
+  // C2 は判定に使わないが、リーク検査のために抽出する（手法 §5）。
   C2: {
     slit: "瞳孔が縦長のスリット状である",
     round: "瞳孔が丸い",

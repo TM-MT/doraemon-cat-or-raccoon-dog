@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { DATASET, MIN_PER_LABEL, REQUIRED_HARD_NEGATIVES, validateDataset } from "./dataset.ts";
 import type { DatasetEntry } from "./dataset.ts";
 
-/** 仕様 §5 の構成要件を満たす最小のデータセット。 */
+/** 問題定義 §5 の構成要件を満たす最小のデータセット。 */
 const complete = (): DatasetEntry[] => {
   const entries: DatasetEntry[] = [];
   for (let i = 0; i < MIN_PER_LABEL; i += 1) {
@@ -23,7 +23,7 @@ const complete = (): DatasetEntry[] => {
       trueLabel: "tanuki",
     });
   }
-  // ハードネガティブは実写層の猫に付ける。仕様 §5 が実写層に要求しているもの。
+  // ハードネガティブは実写層の猫に付ける。問題定義 §5 が実写層に要求しているもの。
   const realCats = entries.filter((e) => e.layer === "real" && e.trueLabel === "cat");
   return entries.map((e) => {
     if (e.id === realCats[0]!.id) return { ...e, hardNegative: "short-legged-cat" as const };

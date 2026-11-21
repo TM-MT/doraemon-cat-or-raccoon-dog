@@ -1,6 +1,6 @@
 /**
  * 記述段だけを走らせて、画像から何が読み取れたかを見る
- * （仕様 docs/problem-definition.md §7）。
+ * （仕様 docs/method.md §1）。
  *
  *   npm run describe -- <画像>...
  *

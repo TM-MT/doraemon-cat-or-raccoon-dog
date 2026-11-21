@@ -22,7 +22,7 @@ const p = (
   pCat: number,
 ): Prediction => ({ id, layer, trueLabel, pCat });
 
-// 仕様 §5 は P(cat) < 0.5 をたぬき判定と定める。境界は cat 側に入る。
+// 問題定義 §5 は P(cat) < 0.5 をたぬき判定と定める。境界は cat 側に入る。
 test("判定の境界は P(cat) = 0.5 で cat 側", () => {
   assert.equal(predictedLabel(0.5), "cat");
   assert.equal(predictedLabel(0.4999), "tanuki");

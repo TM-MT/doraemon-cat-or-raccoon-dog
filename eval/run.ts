@@ -1,6 +1,6 @@
 /**
  * 検証を実行し、合格判定と尤度表の選択結果を表示する
- * （仕様 docs/problem-definition.md §5）。
+ * （仕様 docs/problem-definition.md §5, docs/method.md §4）。
  *
  *   node eval/run.ts --readings <path>   抽出済みの読み取り結果を評価する
  *   node eval/run.ts --demo              合成データで経路を確認する（API 不要）
@@ -115,7 +115,7 @@ const main = async (argv: readonly string[]): Promise<number> => {
   const problems = validateDataset(DATASET);
   console.log(`=== 検証セット（${DATASET.length} 点）===`);
   if (problems.length === 0) {
-    console.log("  仕様 §5 の構成要件を満たす");
+    console.log("  問題定義 §5 の構成要件を満たす");
   } else {
     for (const p of problems) console.log(`  不足: ${p}`);
   }

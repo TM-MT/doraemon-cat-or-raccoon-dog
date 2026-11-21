@@ -1,5 +1,5 @@
 /**
- * 評価指標（仕様 docs/problem-definition.md §5）。純関数。
+ * 評価指標（仕様 docs/problem-definition.md §5, docs/method.md §4）。純関数。
  */
 
 import type { Species } from "../src/axes.ts";
@@ -14,7 +14,7 @@ export interface Prediction {
   readonly pCat: number;
 }
 
-/** P(cat) < 0.5 をたぬき判定とする（仕様 §5 の発動条件と同じ境界）。 */
+/** P(cat) < 0.5 をたぬき判定とする（問題定義 §5）。 */
 export const predictedLabel = (pCat: number): Species => (pCat < 0.5 ? "tanuki" : "cat");
 
 export const isCorrect = (p: Prediction): boolean => predictedLabel(p.pCat) === p.trueLabel;
@@ -36,7 +36,7 @@ export const brierScore = (predictions: readonly Prediction[]): number => {
 
 /**
  * ECE のビン数。確信度は argmax の確率なので [0.5, 1] に入り、その区間を等幅に分ける。
- * 仕様 §5 のとおり ECE は合格基準には使わず、併記するだけ。
+ * 手法 §4 のとおり ECE は合格基準には使わず、併記するだけ。
  */
 export const ECE_BINS = 5;
 

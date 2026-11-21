@@ -1,5 +1,5 @@
 /**
- * リーク検査（仕様 docs/problem-definition.md §6）。
+ * リーク検査（仕様 docs/method.md §5）。
  *
  * 抽出条件 L0 / L1 / L2 の間で中間表現を比べ、逆当てテストで対象が特定されないことを確かめる。
  * 逆当てに使うモデルは未定なので、バックエンドを差し替え可能にしてある。
@@ -47,7 +47,7 @@ export interface ConditionComparison {
   readonly left: ConditionKind;
   readonly right: ConditionKind;
   readonly axes: readonly AxisComparison[];
-  /** 最尤値が一致した軸の割合。仕様 §6 の「軸ごとの一致率」。 */
+  /** 最尤値が一致した軸の割合。手法 §5 の「軸ごとの一致率」。 */
   readonly agreementRate: number;
   readonly meanDistance: number;
 }
@@ -94,7 +94,7 @@ export const withExcludedAxes = (
   return out;
 };
 
-/** 仕様 §6 が求める候補数。 */
+/** 手法 §5 が求める候補数。 */
 export const TOP_K = 5;
 
 export interface LeakVerdict {
@@ -129,7 +129,7 @@ export interface EarContribution {
 }
 
 /**
- * 耳情報がリークにどれだけ寄与しているかを測る（仕様 §6）。
+ * 耳情報がリークにどれだけ寄与しているかを測る（手法 §5）。
  * 判定に使う軸だけの版と、そこに E1 を足し戻した版で逆当てを比べる。
  */
 export const earContribution = async (

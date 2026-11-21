@@ -1,5 +1,5 @@
 /**
- * 画像から読み取り結果を作る（仕様 docs/problem-definition.md §6, §7）。
+ * 画像から読み取り結果を作る（仕様 docs/method.md §1, §5）。
  *
  *   npm run extract -- --layer real --label tanuki <画像>...
  *
@@ -82,7 +82,7 @@ const summarizeReadings = (readings: AxisReadings): string =>
     return `${axis.id}=${top[0]} ${top[1].toFixed(2)}`;
   }).join("  ");
 
-/** 禁止語を含む記述は量子化段に渡せないので、その部位を欠損にする（仕様 §6）。 */
+/** 禁止語を含む記述は量子化段に渡せないので、その部位を欠損にする（手法 §1）。 */
 const dropLeaked = (descriptions: Descriptions, leaked: readonly string[]): Descriptions =>
   Object.fromEntries(
     Object.entries(descriptions).map(([axisId, text]) => [

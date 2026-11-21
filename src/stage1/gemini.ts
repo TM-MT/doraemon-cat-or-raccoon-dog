@@ -1,6 +1,6 @@
 /**
  * 記述段のバックエンド: Gemini Flash Lite に画像を見せる
- * （仕様 docs/problem-definition.md §7）。
+ * （仕様 docs/method.md §1）。
  *
  * ここが担うのは往復だけで、プロンプトの組み立ても出力の解釈も describe.ts にある。
  * モデルを差し替えても軸の定義と読み取りの規則は変わらない。

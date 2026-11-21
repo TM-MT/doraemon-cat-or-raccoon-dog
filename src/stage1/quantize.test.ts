@@ -17,7 +17,7 @@ test("記述のある部位だけを質問にする", () => {
   assert.ok(!("A3" in state));
 });
 
-// 画像を渡さないことがこの段の要点（仕様 §6）。
+// 画像を渡さないことがこの段の要点（手法 §1）。
 test("リクエストに画像が入らない", () => {
   const request = buildQuantizationRequest(descriptions, ["A1", "A3", "B1"]);
   assert.equal(request.assets, undefined);
@@ -30,7 +30,7 @@ test("選択肢は軸の言語化をそのまま使う", () => {
   assert.equal(criteria["long"], featurePhrase("A1", "long"));
 });
 
-// 禁止語を含む記述を渡すと、この段が同一性を知りうる（仕様 §6）。
+// 禁止語を含む記述を渡すと、この段が同一性を知りうる（手法 §1）。
 test("禁止語を含む記述は渡さない", () => {
   assert.throws(() => buildQuantizationRequest({ C1: "青みがかった領域" }, ["C1"]), /禁止語/);
 });

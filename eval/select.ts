@@ -1,5 +1,5 @@
 /**
- * 尤度表の候補の構築と選択（仕様 docs/problem-definition.md §5）。
+ * 尤度表の候補の構築と選択（仕様 docs/method.md §4）。
  */
 
 import { infer } from "../src/infer.ts";
@@ -11,7 +11,7 @@ import type { Prediction } from "./metrics.ts";
 import { DEFAULT_KAPPA, reestimate } from "./reestimate.ts";
 import type { LabeledReading } from "./reestimate.ts";
 
-/** 最良との差がこれ未満の候補は、勝者を決めず全て併記する（仕様 §5）。 */
+/** 最良との差がこれ未満の候補は、勝者を決めず全て併記する（手法 §4）。 */
 export const SELECTION_TOLERANCE = 0.02;
 
 export interface Candidate {
@@ -34,7 +34,7 @@ export const fixedTableCandidate = (name: string, table: LikelihoodTable): Candi
 });
 
 /**
- * デフォルメ層から再推定する候補。入れ子の leave-one-out で評価する（仕様 §5）。
+ * デフォルメ層から再推定する候補。入れ子の leave-one-out で評価する（手法 §4）。
  *
  * デフォルメ層の各点は、自分を除いた残りから作った表で採点する。
  * 実写層は当てはめに使われていないので、デフォルメ層全体から作った表で採点する。
@@ -68,7 +68,7 @@ export interface CandidateSet {
 
 /**
  * 候補集合を作る。基準表そのものと、発動条件を満たした基準表の再推定版。
- * 選択は候補集合を確定させた後に一度だけ行う（仕様 §5）。
+ * 選択は候補集合を確定させた後に一度だけ行う（手法 §4）。
  */
 export const buildCandidates = (
   bases: readonly BaseTable[],

@@ -24,7 +24,7 @@ const sample = (id: string, trueLabel: Species, readings: AxisReadings): Labeled
 const firstValues = (): AxisReadings =>
   Object.fromEntries(JUDGMENTAL_AXES.map((a) => [a.id, { [a.values[0]!.id]: 1 }]));
 
-test("既定の擬似観測数と感度の範囲が仕様 §5 と一致する", () => {
+test("既定の擬似観測数と感度の範囲が手法 §4 と一致する", () => {
   assert.equal(DEFAULT_KAPPA, 5);
   assert.deepEqual([...KAPPA_SENSITIVITY], [2, 5, 10]);
 });

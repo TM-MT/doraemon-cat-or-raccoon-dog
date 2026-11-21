@@ -39,7 +39,7 @@ const predictions = (opts: {
   return out;
 };
 
-test("合格基準の値が仕様 §5 と一致する", () => {
+test("合格基準の値が問題定義 §5 と一致する", () => {
   assert.equal(CRITERIA.realAccuracy, 0.9);
   assert.equal(CRITERIA.deformedAccuracy, 0.8);
   assert.equal(CRITERIA.brierScore, 0.2);
@@ -73,7 +73,7 @@ test("accuracy と Brier の両方を満たさないと層として合格しな�
   assert.ok(!e.real.passed);
 });
 
-// --- 発動条件（仕様 §5）: 三つの論理積 ---
+// --- 発動条件（手法 §4）: 三つの論理積 ---
 
 test("三条件が揃うと発動する", () => {
   const d = triggerDecision(predictions({ deformedCatWrong: 3 }));

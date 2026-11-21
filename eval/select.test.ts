@@ -60,7 +60,7 @@ const cleanSamples = (): LabeledReading[] =>
       : s,
   );
 
-test("許容差が仕様 §5 と一致する", () => {
+test("許容差が手法 §4 と一致する", () => {
   assert.equal(SELECTION_TOLERANCE, 0.02);
 });
 

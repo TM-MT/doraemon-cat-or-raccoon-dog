@@ -1,6 +1,6 @@
 /**
  * 量子化段: 記述段のテキストを軸ごとの分布にする
- * （仕様 docs/problem-definition.md §4, §7）。
+ * （仕様 docs/method.md §1, §3）。
  *
  * この段は画像を受け取らない。渡るのはテキストだけなので、何が入力されたかを
  * 目で確かめられる。記述の無い部位は質問そのものを作らず、欠損として落とす。
@@ -27,7 +27,7 @@ export const buildQuantizationRequest = (
   for (const axisId of axisIds) {
     const text = descriptions[axisId];
     if (text === null || text === undefined) continue;
-    // 禁止語を含む記述は渡さない。ここが最後の検査点になる（仕様 §6）。
+    // 禁止語を含む記述は渡さない。ここが最後の検査点になる（手法 §1）。
     assertNameBlind(text);
 
     const axis = axisById(axisId);

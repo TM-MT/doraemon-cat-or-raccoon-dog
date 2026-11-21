@@ -8,7 +8,7 @@
 import type { Species } from "../src/axes.ts";
 import type { Layer } from "./metrics.ts";
 
-/** 仕様 §5 が要求するハードネガティブ。実写層に必ず含める。 */
+/** 問題定義 §5 が要求するハードネガティブ。実写層に必ず含める。 */
 export type HardNegative = "short-legged-cat" | "folded-ear-cat";
 
 export interface DatasetEntry {
@@ -21,7 +21,7 @@ export interface DatasetEntry {
   readonly note?: string;
 }
 
-/** 仕様 §5 の各層・各ラベルの最小点数。 */
+/** 問題定義 §5 の各層・各ラベルの最小点数。 */
 export const MIN_PER_LABEL = 5;
 
 export const REQUIRED_HARD_NEGATIVES: readonly HardNegative[] = [
@@ -32,11 +32,11 @@ export const REQUIRED_HARD_NEGATIVES: readonly HardNegative[] = [
 /**
  * 検証セット。画像を集めたら追記する。
  *
- * デフォルメ層には対象作品の登場キャラクターを入れない（仕様 §5）。
+ * デフォルメ層には対象作品の登場キャラクターを入れない（問題定義 §5）。
  */
 export const DATASET: readonly DatasetEntry[] = [];
 
-/** 仕様 §5 の構成要件に対する不足を列挙する。空なら要件を満たす。 */
+/** 問題定義 §5 の構成要件に対する不足を列挙する。空なら要件を満たす。 */
 export const validateDataset = (entries: readonly DatasetEntry[]): string[] => {
   const problems: string[] = [];
 

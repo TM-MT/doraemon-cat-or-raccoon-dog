@@ -1,6 +1,6 @@
 /**
  * Stage 1: 画像から中間表現 z を抽出する層の共通定義
- * （仕様 docs/problem-definition.md §6, §7）。
+ * （仕様 docs/method.md §1, §5）。
  *
  * この層の責務は、判定段に画像もキャラクター名も渡さないことである。
  * 抽出結果は部位ごとの形状カテゴリの確率分布だけで、色・所持品・固有名詞を含まない。
@@ -11,7 +11,7 @@ import { missing, observed, validateDistribution } from "../infer.ts";
 import type { Observation, ValueDistribution } from "../infer.ts";
 
 /**
- * リーク検査の条件（仕様 §6）。
+ * リーク検査の条件（手法 §5）。
  *
  * - L0: 対象の同一性を明示する。リークの上限を測るための条件
  * - L1: 同一性に触れない。通常運用の条件
@@ -44,7 +44,7 @@ export interface VlmBackend {
 export type AxisReadings = Readonly<Record<string, ValueDistribution | null>>;
 
 /**
- * 現れてはならない語（仕様 §7）。
+ * 現れてはならない語（手法 §1）。
  * 種の形態と無関係な付属物と、対象を特定しうる語。
  *
  * 明暗を指す語は含まない。C1 が「目の周囲の暗い帯状模様」で定義されている以上、
@@ -79,7 +79,7 @@ export const assertNameBlind = (text: string): void => {
  *
  * 判定に使う軸だけを拾うため、E1 は構造的にここで落ちる。読み取り結果に
  * E1 が入っていても合成には届かない。未観測の軸は欠損として渡す
- * （一様分布で代用してはならない。仕様 §4）。
+ * （一様分布で代用してはならない。手法 §3）。
  */
 export const toObservations = (readings: AxisReadings): Observation[] =>
   JUDGMENTAL_AXES.map((axis) => {

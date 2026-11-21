@@ -4,7 +4,7 @@
  *   TYPESAFE_API_KEY=... npm run record
  *
  * 一度記録すれば、以後はキー無しで決定的に再生される。
- * 記録した尤度表を人手の表（2-A）と並べて表示するので、§5 の選択手続きに
+ * 記録した尤度表を人手の表（2-A）と並べて表示するので、手法 §4 の選択手続きに
  * かける前にどれだけ食い違っているかが見える。
  */
 
@@ -52,7 +52,7 @@ const compare = (hand: LikelihoodTable, jev: LikelihoodTable): void => {
   console.log("");
   console.log(`log 尤度比の最大乖離: ${maxGapAt} で ${maxGap.toFixed(3)}`);
   console.log("");
-  console.log("どちらの表を採るかは検証セットの成績で決める（仕様 §5）。");
+  console.log("どちらの表を採るかは検証セットの成績で決める（手法 §4）。");
   console.log("対象の判定を見てから選ぶと恣意的になるため、ここでは選択しない。");
 };
 

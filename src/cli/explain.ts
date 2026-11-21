@@ -21,7 +21,7 @@ const usage = (): string => {
     lines.push(`      ${values}`);
   }
   lines.push("");
-  lines.push("* は判定に使わない軸（仕様 §3）。渡すと例外になる。");
+  lines.push("* は判定に使わない軸（問題定義 §4）。渡すと例外になる。");
   lines.push("分布で渡す場合: A1=short:0.7,long:0.3");
   return lines.join("\n");
 };
