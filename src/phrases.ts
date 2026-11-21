@@ -10,8 +10,8 @@
 
 const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   A1: {
-    long: "脚が胴の高さに対して長い",
-    short: "脚が胴の高さに対して短い",
+    long: "脚の長さが胴の厚み（背から腹まで）と同程度かそれ以上",
+    short: "脚の長さが胴の厚み（背から腹まで）の半分程度かそれ以下",
   },
   A2: {
     slender: "体型がしなやかで細身である",
@@ -22,8 +22,8 @@ const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>
     thick_short: "尾が太く短い",
   },
   B1: {
-    flat: "顔が平たく、鼻先がほとんど前方に突き出ていない",
-    protruding: "鼻先（吻）が前方に明瞭に突き出ている",
+    flat: "顔が平たく、吻が前方へ突き出た塊を作っていない",
+    protruding: "吻が前方へ明瞭な塊として突き出ている",
   },
   C1: {
     present: "目の周囲に暗い帯状の模様がある",

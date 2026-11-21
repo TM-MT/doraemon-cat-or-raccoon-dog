@@ -69,7 +69,7 @@ export const AXES = [
   {
     id: "A1",
     group: "A",
-    label: "脚の長さ（胴高に対する比）",
+    label: "脚の長さ（胴の厚みに対する比）",
     judgmental: true,
     values: [
       { id: "long", label: "長い" },
