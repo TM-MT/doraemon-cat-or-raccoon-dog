@@ -18,8 +18,8 @@ const FEATURE_PHRASES: Readonly<Record<string, Readonly<Record<string, string>>>
     stocky: "体型がずんぐりとして寸胴である",
   },
   A3: {
-    thin_long: "尾が細く長い",
-    thick_short: "尾が太く短い",
+    thin_long: "尾の長さが頭から尾の付け根までの長さの半分以上ある。毛を除いた芯は細い",
+    thick_short: "尾の長さが頭から尾の付け根までの長さの半分に満たない。毛を含めると太く見える",
   },
   B1: {
     flat: "顔が平たく、吻が前方へ突き出た塊を作っていない",
